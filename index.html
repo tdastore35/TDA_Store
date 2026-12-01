@@ -758,7 +758,16 @@
     padding:9px 16px;
     font-size:12px;
   }
+}
+
+/* Ocultar en celular elementos decorativos o banners pesados para ahorrar espacio */
+@media (max-width: 768px) {
+  .pc-hero-card,
+  .hero-decor,
+  #snow-container {
+    display: none !important;
   }
+}
 </style>
 </head>
 <body>
@@ -783,48 +792,39 @@
  <!-- ===== ESTRUCTURA PRINCIPAL DE LA CABECERA ===== -->
 <div class="store-header-wrapper">
   
-  <!-- Columna Izquierda (Temática Navideña) -->
-  <div class="header-split-wrapper" style="display:grid; grid-template-columns: 1fr 1.15fr; gap:20px; align-items:stretch; margin-bottom:20px;">
-    
-    <!-- Columna Izquierda -->
-    <div class="header-left-content" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-      <div class="hero" style="margin:0;">
-        <div>
-          <h1 style="margin:0 0 6px 0; line-height:1.15;">🎄 Catálogo Navideño TDA Store 🎅</h1>
-          <p style="margin:0;">Elige tus regalos y figuras favoritas, arma tu carrito y envía tu pedido. Del resto nos encargamos nosotros. 🎁✨</p>
-        </div>
-      </div>
-
-      <div class="discount-banner" style="margin:0; background: linear-gradient(135deg, #0D472A 0%, #1B5E20 100%); border: 2px solid #FFD21F; border-radius: 16px; padding: 12px 16px; color: #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
-        <div class="discount-banner__title" style="color:#FFD21F; font-weight:800; margin-bottom:8px;">🎁 Entre más compras en Navidad, más ahorras 🎄</div>
-        <div class="discount-tiers" id="discountTiers"></div>
+  <!-- Columna Izquierda (Visible en Celular y PC) -->
+  <div class="header-left-content">
+    <div class="hero">
+      <div>
+        <h1>🎄 Catálogo Navideño TDA Store 🎅</h1>
+        <p>Elige tus regalos y figuras favoritas, arma tu carrito y envía tu pedido. Del resto nos encargamos nosotros. 🎁✨</p>
       </div>
     </div>
 
-    <!-- Columna Derecha: Banner Reservas Navideñas Restaurado -->
-    <div class="xmas-promo-banner" style="position:relative; border-radius:20px; border:3px solid #FFD21F; overflow:hidden; background: repeating-linear-gradient(-45deg, #8E1616, #8E1616 18px, #A61C1C 18px, #A61C1C 36px); box-shadow: 0 8px 20px rgba(142,22,22,0.25); padding: 20px 70px 20px 24px; display:flex; flex-direction:column; justify-content:center; color:#FFFFFF;">
-      
-      <div style="display:inline-flex; align-items:center; gap:6px; background:#0D472A; border:1.5px solid #FFD21F; color:#FFFFFF; font-weight:800; font-size:12px; padding:4px 12px; border-radius:999px; width:fit-content; margin-bottom:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">
-        🎅 RESERVAS NAVIDEÑAS 🎁
-      </div>
-
-      <h2 style="margin:0 0 8px 0; font-size:24px; line-height:1.15; color:#FFD21F; text-shadow: 2px 2px 0px #4A0808; font-weight:900;">
-        ¡APARTA TUS FIGURAS PARA LAS FIESTAS!
-      </h2>
-
-      <p style="margin:0; font-size:14px; line-height:1.4; color:#FFF8E7; font-weight:600;">
-        ¿Quieres traer o separar coleccionables para Navidad? 🎄 Es el momento perfecto para asegurar tus regalos. ¡Haz tu reserva ya!
-      </p>
-
-      <!-- Iconos decorativos laterales -->
-      <div style="position:absolute; right:14px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px;">
-        <span style="background:rgba(255,255,255,0.18); border:1.5px solid rgba(255,210,31,0.6); border-radius:12px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:20px;">🎅</span>
-        <span style="background:rgba(255,255,255,0.18); border:1.5px solid rgba(255,210,31,0.6); border-radius:12px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:20px;">🎁</span>
-        <span style="background:rgba(255,255,255,0.18); border:1.5px solid rgba(255,210,31,0.6); border-radius:12px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:20px;">🎄</span>
-      </div>
+    <div class="discount-banner" style="background: linear-gradient(135deg, #0D472A 0%, #1B5E20 100%); border: 2px solid #FFD21F; border-radius: 16px; padding: 12px 16px; color: #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+      <div class="discount-banner__title" style="color: #FFD21F;">🎁 Entre más compras en Navidad, más ahorras 🎄</div>
+      <div class="discount-tiers" id="discountTiers"></div>
     </div>
-
   </div>
+
+  <!-- Columna Derecha (Banner Navideño SOLO para PC - Se oculta en Celular para ahorrar espacio) -->
+  <div class="pc-hero-card" style="background: repeating-linear-gradient(45deg, #d32f2f, #d32f2f 20px, #ffffff 20px, #ffffff 40px); border: 3px solid #FFD21F; box-shadow: 0 10px 25px rgba(142, 22, 22, 0.3); position: relative; overflow: hidden;">
+    <!-- Capa semitransparente rojo vino y verde pino para que se noten las líneas de caramelo -->
+    <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(110, 14, 14, 0.84) 0%, rgba(13, 59, 32, 0.86) 100%);"></div>
+    
+    <div class="hero-content" style="position: relative; z-index: 2;">
+      <span class="hero-badge" style="background-color: #E52B2B; color: #FFFFFF; border: 1px solid #FFD21F; box-shadow: 0 3px 8px rgba(229, 43, 43, 0.4);">🎅 RESERVAS NAVIDEÑAS 🎁</span>
+      <h2 style="color: #FFD21F; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">¡Aparta tus figuras para las fiestas!</h2>
+      <p style="color: #FFF1C2; font-weight: 600;">¿Quieres traer o separar coleccionables para Navidad? 🎄 Es el momento perfecto para asegurar tus regalos. ¡Haz tu reserva ya!</p>
+    </div>
+    <div class="hero-decor" style="position: relative; z-index: 2;">
+      <div class="floating-icon" style="background: rgba(229, 43, 43, 0.35); border-color: rgba(255, 210, 31, 0.6);">🎅</div>
+      <div class="floating-icon" style="background: rgba(255, 210, 31, 0.3); border-color: rgba(255, 210, 31, 0.6);">🎁</div>
+      <div class="floating-icon" style="background: rgba(46, 125, 50, 0.45); border-color: rgba(255, 210, 31, 0.6);">🎄</div>
+    </div>
+  </div>
+
+</div>
 
   <!-- Regla para que en celular se apilen uno debajo del otro -->
   <style>
