@@ -853,6 +853,44 @@
 </div>
 
 
+<!-- ===== ESTRUCTURA PRINCIPAL DE LA CABECERA ===== -->
+<div class="store-header-wrapper">
+  
+  <!-- Columna Izquierda (Temática Navideña) -->
+  <div class="header-left-content">
+    <div class="hero">
+      <div>
+        <h1>🎄 Catálogo Navideño TDA Store 🎅</h1>
+        <p>Elige tus regalos y figuras favoritas, arma tu carrito y envía tu pedido. Del resto nos encargamos nosotros. 🎁✨</p>
+      </div>
+    </div>
+
+    <div class="discount-banner" style="background: linear-gradient(135deg, #0D472A 0%, #1B5E20 100%); border: 2px solid #FFD21F; border-radius: 16px; padding: 12px 16px; color: #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+      <div class="discount-banner__title" style="color: #FFD21F;">🎁 Entre más compras en Navidad, más ahorras 🎄</div>
+      <div class="discount-tiers" id="discountTiers"></div>
+    </div>
+  </div>
+
+  <!-- Columna Derecha (Banner Navideño con líneas tipo caramelo rojo y blanco) -->
+  <div class="pc-hero-card" style="background: repeating-linear-gradient(45deg, #d32f2f, #d32f2f 20px, #ffffff 20px, #ffffff 40px); border: 3px solid #FFD21F; box-shadow: 0 10px 25px rgba(142, 22, 22, 0.3); position: relative; overflow: hidden;">
+    <!-- Capa semitransparente rojo vino oscuro para que se noten las líneas de caramelo con color navideño -->
+    <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(110, 14, 14, 0.84) 0%, rgba(13, 59, 32, 0.86) 100%);"></div>
+    
+    <div class="hero-content" style="position: relative; z-index: 2;">
+      <span class="hero-badge" style="background-color: #E52B2B; color: #FFFFFF; border: 1px solid #FFD21F; box-shadow: 0 3px 8px rgba(229, 43, 43, 0.4);">🎅 RESERVAS NAVIDEÑAS 🎁</span>
+      <h2 style="color: #FFD21F; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">¡Aparta tus figuras para las fiestas!</h2>
+      <p style="color: #FFF1C2; font-weight: 600;">¿Quieres traer o separar coleccionables para Navidad? 🎄 Es el momento perfecto para asegurar tus regalos. ¡Haz tu reserva ya!</p>
+    </div>
+    <div class="hero-decor" style="position: relative; z-index: 2;">
+      <div class="floating-icon" style="background: rgba(229, 43, 43, 0.35); border-color: rgba(255, 210, 31, 0.6);">🎅</div>
+      <div class="floating-icon" style="background: rgba(255, 210, 31, 0.3); border-color: rgba(255, 210, 31, 0.6);">🎁</div>
+      <div class="floating-icon" style="background: rgba(46, 125, 50, 0.45); border-color: rgba(255, 210, 31, 0.6);">🎄</div>
+    </div>
+  </div>
+
+</div>
+
+
 <!-- ===== ESTILOS CSS COMPLETOS ===== -->
 <style>
   /* Por defecto (Celular): Todo se muestra en columna vertical normal */
@@ -870,10 +908,9 @@
   /* 📱 EN CELULAR: Hacemos que SOLO el título principal se vea un poco más grande y destacado */
   @media (max-width: 768px) {
     .hero h1 {
-      font-size: 26px !important; /* Título un poco más grande en cel */
+      font-size: 26px !important;
       font-weight: 900;
     }
-    /* El resto (párrafo y banner de descuentos) se queda 100% intacto como lo tenías */
   }
 
   /* 💻 EN PC (Pantallas mayores a 768px): Proporción ajustada y textos más grandes para PC */
@@ -892,12 +929,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(135deg, #0a1f12 0%, #004d20 100%);
-      border: 3px solid #00A83B;
       border-radius: 20px;
       padding: 24px 28px;
       color: #FFFFFF;
-      box-shadow: 0 10px 25px rgba(0, 168, 59, 0.25);
       gap: 15px;
     }
 
@@ -930,7 +964,6 @@
     letter-spacing: 0.5px;
     display: inline-block;
     margin-bottom: 8px;
-    box-shadow: 0 3px 8px rgba(255, 210, 31, 0.3);
   }
 
   .hero-content h2 {
@@ -969,8 +1002,6 @@
 
   .floating-icon:nth-child(2) {
     animation-delay: 0.4s;
-    background: rgba(255, 210, 31, 0.15);
-    border-color: rgba(255, 210, 31, 0.3);
   }
 
   .floating-icon:nth-child(3) {
