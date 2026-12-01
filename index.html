@@ -58,8 +58,120 @@
   background-position: right 15px center;
   background-size: 18px;
   padding-right: 45px;
+
 }
-/* Título principal del hero ("CATÁLOGO NAVIDEÑO TDA STORE") */
+ /* ===== Carrito / Panel "MI ORDEN" ===== */
+.drawer,
+.cart-drawer,
+.order-drawer,
+.modal-cart,
+[class*="drawer"],
+[class*="cart-panel"],
+[class*="order-panel"] {
+  background-color: #092618 !important;
+  color: #F8FAFC !important;
+}
+
+/* Cabecera del carrito */
+.drawer__header,
+.cart-header,
+.order-header,
+[class*="drawer"] [class*="header"],
+[class*="cart"] [class*="header"] {
+  background: linear-gradient(135deg, #991B1B 0%, #7F1D1D 100%) !important;
+  color: #FFFDF7 !important;
+  border-bottom: 2px solid #FACC15 !important;
+}
+
+.drawer__header *,
+.cart-header *,
+.order-header *,
+[class*="drawer"] [class*="header"] *,
+[class*="cart"] [class*="header"] * {
+  color: #FFFDF7 !important;
+}
+
+/* Tarjeta del producto y caja de resumen */
+.cart-item,
+.order-item,
+.cart-summary,
+.order-summary,
+[class*="cart-item"],
+[class*="summary"] {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  border-radius: 14px;
+}
+
+/* Etiquetas / textos sueltos sobre el fondo verde oscuro (ej. etiqueta de ciudad) */
+[class*="drawer"] label,
+[class*="cart"] label,
+[class*="drawer"] .label,
+[class*="cart"] .label,
+[class*="drawer"] h3,
+[class*="drawer"] h4,
+[class*="cart"] h3,
+[class*="cart"] h4 {
+  color: #F8FAFC !important;
+}
+
+/* Input de ciudad / destino */
+[class*="drawer"] input,
+[class*="cart"] input,
+[class*="drawer"] select,
+[class*="cart"] select {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1.5px solid #CBD5E1 !important;
+}
+
+[class*="drawer"] input::placeholder,
+[class*="cart"] input::placeholder {
+  color: #64748B !important;
+}
+
+/* Líneas del desglose y fila TOTAL (evita que quede blanco sobre claro) */
+[class*="summary"] *,
+[class*="total"] *,
+.cart-total,
+.order-total {
+  color: #0F172A !important;
+}
+
+[class*="total"],
+[class*="total"] * {
+  color: #7F1D1D !important;
+  font-weight: 800 !important;
+}
+
+/* Aviso de descuento adicional ("Agrega 3 piezas más...") */
+[class*="upsell"],
+[class*="promo-box"],
+[class*="discount-tip"],
+[class*="drawer"] [style*="dashed"] {
+  background-color: rgba(185, 28, 28, 0.22) !important;
+  border: 1px dashed #FACC15 !important;
+  color: #FFFDF7 !important;
+}
+
+[class*="upsell"] *,
+[class*="promo-box"] *,
+[class*="discount-tip"] * {
+  color: #FFFDF7 !important;
+}
+
+/* Botón principal de enviar cotización por WhatsApp */
+[class*="whatsapp"],
+.btn-whatsapp,
+.checkout-btn,
+[class*="drawer"] button[type="submit"],
+[class*="cart"] .btn-primary {
+  background: linear-gradient(135deg, #16A34A 0%, #15803D 100%) !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FACC15 !important;
+  font-weight: 700 !important;
+} 
+/* Título principal del hero ("CATÁLOGO NAVIDEÑO TDA STORE") ==========*/
 .hero h1,
 .hero .display,
 .hero__title,
