@@ -17,10 +17,10 @@
 
   --gold: #FFD21F;         /* Dorado Festivo */
 
-  --cream: #FFFDF5;        /* Crema Navideño Claro para tarjetas/textos claros */
+  --cream: #FFFDF5;        /* Crema Navideño Claro */
   --paper: #F5FFFA;
 
-  --red: #B91C1C;          /* Rojo / acento */
+  --red: #B91C1C;
 
   --ink: #151515;
   --ink-soft: #4A4A4A;
@@ -50,7 +50,6 @@ body {
   position: relative;
 }
 
-/* Nieve suave en el fondo */
 #snow-container {
   position: fixed;
   top: 0;
@@ -114,9 +113,8 @@ img, svg { display: block; }
   object-fit: contain;
 }
 .brand__text .display,
-.topbar .display,
-.brand h1,
-.brand span {
+.brand .display,
+.topbar .display {
   font-size: 19px;
   line-height: 1;
   color: #FFFFFF !important;
@@ -124,7 +122,7 @@ img, svg { display: block; }
 .brand__text .sub {
   font-size: 11px;
   letter-spacing: 1.5px;
-  color: var(--gold) !important;
+  color: var(--gold);
   text-transform: uppercase;
   margin-top: 3px;
 }
@@ -135,7 +133,7 @@ img, svg { display: block; }
   align-items: center;
   gap: 8px;
   background: var(--gold);
-  color: #111111 !important;
+  color: #111111;
   border: none;
   border-radius: 999px;
   padding: 10px 18px 10px 14px;
@@ -150,7 +148,7 @@ img, svg { display: block; }
   top: -8px;
   right: -8px;
   background: var(--red);
-  color: #FFFFFF !important;
+  color: #FFFFFF;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 700;
@@ -162,61 +160,6 @@ img, svg { display: block; }
   justify-content: center;
   border: 2px solid #FFFFFF;
   padding: 0 4px;
-}
-
-/* ===== Hero & Encabezados sobre fondo verde pino ===== */
-.hero h1,
-.hero .display,
-.hero__title,
-.hero__title span {
-  color: #FFFDF7 !important;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-}
-.hero p,
-.hero__subtitle,
-.hero__desc {
-  color: #F1F5F9 !important;
-  opacity: 0.96;
-}
-
-/* Contador de unidades ("1981 productos") */
-.catalog-count,
-.catalog__count,
-.section-count,
-.products-count,
-.catalog-header span,
-.section-header span,
-[id*="count" i],
-[class*="count" i] {
-  color: #F8FAFC !important;
-  opacity: 1 !important;
-}
-
-/* ===== Botones de categorías y filtros ===== */
-.cat-btn:not(.active):not(.is-active),
-.category-btn:not(.active):not(.is-active),
-.category-pill:not(.active):not(.is-active),
-.filter-tab:not(.active):not(.is-active) {
-  background-color: #FFFDF7 !important;
-  color: #111111 !important;
-  border-color: var(--gold) !important;
-  opacity: 1 !important;
-}
-.cat-btn:not(.active):not(.is-active) *,
-.category-btn:not(.active):not(.is-active) *,
-.category-pill:not(.active):not(.is-active) *,
-.filter-tab:not(.active):not(.is-active) * {
-  color: #111111 !important;
-}
-
-.subcat-btn:not(.active):not(.is-active),
-.subfilter-btn:not(.active):not(.is-active),
-.tag-btn:not(.active):not(.is-active),
-.chip:not(.active):not(.is-active) {
-  background-color: rgba(255, 255, 255, 0.14) !important;
-  color: #F8FAFC !important;
-  border-color: rgba(255, 210, 31, 0.45) !important;
-  opacity: 1 !important;
 }
 
 /* ===== Selector desplegable ===== */
@@ -248,7 +191,7 @@ img, svg { display: block; }
   box-shadow: 0 0 12px rgba(255, 210, 31, 0.4);
 }
 
-/* ===== Tarjetas de productos ===== */
+/* ===== Tarjetas ===== */
 .card {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
 }
@@ -259,36 +202,19 @@ img, svg { display: block; }
   box-shadow: 0 0 20px rgba(0, 168, 59, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1) !important;
 }
 
-/* ===== Carrito / Panel "MI ORDEN" ===== */
-.drawer,
-.cart-drawer,
-.order-drawer,
-.modal-cart,
-[class*="drawer"],
-[class*="cart-panel"],
-[class*="order-panel"] {
-  background-color: #092618 !important;
+/* ===== Botones inactivos y contador de productos ===== */
+button:not(.active):not(.is-active):not([aria-pressed="true"]),
+[role="tab"]:not([aria-selected="true"]) {
+  color: #111111 !important;
+}
+
+[id*="count" i],
+[class*="count" i] {
   color: #F8FAFC !important;
+  opacity: 1 !important;
 }
 
-.drawer__header,
-.cart-header,
-.order-header,
-[class*="drawer"] [class*="header"],
-[class*="cart"] [class*="header"] {
-  background: linear-gradient(135deg, #991B1B 0%, #7F1D1D 100%) !important;
-  color: #FFFDF7 !important;
-  border-bottom: 2px solid var(--gold) !important;
-}
-.drawer__header *,
-.cart-header *,
-.order-header *,
-[class*="drawer"] [class*="header"] *,
-[class*="cart"] [class*="header"] * {
-  color: #FFFDF7 !important;
-}
-
-/* Tarjeta del producto y ficha de resumen en crema suave */
+/* ===== Carrito: tarjeta de producto y ficha de resumen en crema con letras negras ===== */
 .cart-item,
 .order-item,
 .cart-summary,
@@ -298,6 +224,7 @@ img, svg { display: block; }
   border: 1.5px solid #EAB308 !important;
   border-radius: 14px;
 }
+
 .cart-item > div,
 .order-item > div,
 .cart-summary > div,
@@ -307,7 +234,6 @@ img, svg { display: block; }
   box-shadow: none !important;
 }
 
-/* Letras negras en toda la tarjeta y la ficha del carrito */
 .cart-item,
 .cart-item *,
 .order-item,
@@ -327,72 +253,7 @@ img, svg { display: block; }
   opacity: 1 !important;
 }
 
-.cart-item button,
-.order-item button {
-  background: transparent !important;
-  border: none !important;
-  color: #7F1D1D !important;
-  font-weight: 700 !important;
-}
-
-.cart-item .qty-btn,
-.order-item .qty-btn,
-.cart-item [class*="qty"] button,
-.order-item [class*="qty"] button {
-  background: #092618 !important;
-  color: #FFFDF7 !important;
-  border-radius: 6px !important;
-}
-
-.cart-total,
-.cart-total *,
-.order-total,
-.order-total *,
-.cart-summary [class*="total"],
-.cart-summary [class*="total"] *,
-.order-summary [class*="total"],
-.order-summary [class*="total"] * {
-  color: #7F1D1D !important;
-  font-weight: 800 !important;
-}
-
-[class*="drawer"] label,
-[class*="cart"] label,
-[class*="drawer"] h3,
-[class*="drawer"] h4,
-[class*="cart"] h3,
-[class*="cart"] h4 {
-  color: #F8FAFC !important;
-}
-
-[class*="drawer"] input,
-[class*="cart"] input,
-[class*="drawer"] select,
-[class*="cart"] select {
-  background-color: #FFFFFF !important;
-  color: #111111 !important;
-  border: 1.5px solid #CBD5E1 !important;
-}
-[class*="drawer"] input::placeholder,
-[class*="cart"] input::placeholder {
-  color: #64748B !important;
-}
-
-[class*="upsell"],
-[class*="promo-box"],
-[class*="discount-tip"],
-[class*="drawer"] [style*="dashed"] {
-  background-color: rgba(185, 28, 28, 0.25) !important;
-  border: 1px dashed var(--gold) !important;
-  color: #FFFDF7 !important;
-}
-[class*="upsell"] *,
-[class*="promo-box"] *,
-[class*="discount-tip"] * {
-  color: #FFFDF7 !important;
-}
-
-/* Botón de WhatsApp en rojo */
+/* ===== Botón de WhatsApp en rojo ===== */
 button[id*="whatsapp" i],
 button[class*="whatsapp" i],
 a[id*="whatsapp" i],
@@ -408,6 +269,7 @@ a[class*="whatsapp" i],
   border: 2px solid var(--gold) !important;
   font-weight: 700 !important;
 }
+
 button[id*="whatsapp" i] *,
 button[class*="whatsapp" i] *,
 a[id*="whatsapp" i] *,
@@ -417,7 +279,7 @@ a[class*="whatsapp" i] *,
   color: #FFFFFF !important;
 }
 
-/* ===== Redes Sociales en el Footer ===== */
+/* ===== Footer sociales ===== */
 .footer-socials {
   display: flex;
   justify-content: center;
