@@ -80,7 +80,44 @@
   border: none !important;
   box-shadow: none !important;
 }
+/* Letras negras en la ficha de resumen del carrito */
+.cart-summary,
+.order-summary,
+[class*="summary"] p,
+[class*="summary"] span,
+[class*="summary"] div,
+[class*="summary"] strong,
+[class*="summary"] b,
+[class*="summary"] small,
+[class*="drawer"] [class*="summary"] * {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
 
+/* Botón de WhatsApp en rojo (sin depender de clases específicas) */
+button[id*="whatsapp" i],
+button[class*="whatsapp" i],
+a[id*="whatsapp" i],
+a[class*="whatsapp" i],
+[class*="drawer"] > div:last-child button,
+[class*="drawer"] footer button,
+[class*="cart"] > div:last-child button,
+[class*="cart"] footer button {
+  background: #C81E1E !important;
+  background-color: #C81E1E !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border-color: #FACC15 !important;
+}
+
+button[id*="whatsapp" i] *,
+button[class*="whatsapp" i] *,
+a[id*="whatsapp" i] *,
+a[class*="whatsapp" i] *,
+[class*="drawer"] > div:last-child button *,
+[class*="drawer"] footer button * {
+  color: #FFFFFF !important;
+}
 /* Todo el texto dentro de la tarjeta y la ficha bien oscuro y legible */
 .cart-item,
 .cart-item *,
