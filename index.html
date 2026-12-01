@@ -10,26 +10,26 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <style>
   
-  :root{
+ :root{
   --green:#C62828;        /* Rojo Navidad Principal */
-  --green-dark:#0B3B24;   /* Verde Pino Oscuro */
+  --green-dark:#0D472A;   /* Verde Pino Intenso */
   --green-light:#2E7D32;  /* Verde Navidad Brillante */
 
   --gold:#FFD21F;         /* Dorado Festivo */
 
-  --cream:#FFF9F0;        /* Fondo Crema Nevado */
+  --cream:#F6E8D2;        /* Crema Navideño Cálido (con más color para que resalten las tarjetas blancas) */
   --paper:#FFFFFF;
 
-  --red:#1B5E20;          /* Acento Verde para botones de acción/agregar */
+  --red:#1B5E20;          /* Verde para botones de acción */
 
   --ink:#151515;
-  --ink-soft:#555555;
+  --ink-soft:#4A4A4A;
 
-  --line:rgba(198,40,40,0.18);
+  --line:rgba(13, 71, 42, 0.20);
 
   --radius:20px;
 
-  --banner-black:#0B3B24; /* Barra superior en Verde Pino */
+  --banner-black:#0D472A; /* Barra superior en Verde Pino */
 }
   
   /* Contenedor y diseño del selector desplegable */
@@ -120,15 +120,41 @@
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    background:var(--cream);
+    background-color: var(--cream);
     background-image:
-      radial-gradient(circle at 12px 12px, rgba(198, 40, 40, 0.08) 2px, transparent 0),
-      radial-gradient(circle at 28px 28px, rgba(11, 59, 36, 0.08) 2px, transparent 0);
-    background-size: 40px 40px;
+      linear-gradient(180deg, #EFE0C4 0%, #F7ECDA 35%, #E9DFCC 100%);
+    background-attachment: fixed;
     color:var(--ink);
     font-family:'Baloo 2', sans-serif;
     -webkit-font-smoothing:antialiased;
+    position: relative;
   }
+
+  /* Contenedor de nieve suave en el fondo (no tapa los productos) */
+  #snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Permite hacer clic en todo sin estorbar */
+    z-index: 1; /* Detrás de los modales y por encima del fondo */
+    overflow: hidden;
+  }
+  .snowflake {
+    position: absolute;
+    top: -10px;
+    color: #FFFFFF;
+    text-shadow: 0 0 4px rgba(13, 71, 42, 0.25);
+    user-select: none;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0px); }
+    50% { transform: translateY(50vh) translateX(15px); }
+    100% { transform: translateY(105vh) translateX(-10px); }
+  }
+  
   h1,h2,h3, .display{
     font-family:'Bungee', sans-serif;
     font-weight:400;
@@ -758,25 +784,54 @@
 <div class="store-header-wrapper">
   
   <!-- Columna Izquierda (Temática Navideña) -->
-  <div class="header-left-content">
-    <div class="hero">
-      <div>
-        <h1>🎄 Catálogo Navideño TDA Store 🎅</h1>
-        <p>Elige tus regalos y figuras favoritas, arma tu carrito y envía tu pedido. Del resto nos encargamos nosotros. 🎁✨</p>
+  <div class="header-split-wrapper" style="display:grid; grid-template-columns: 1fr 1.15fr; gap:20px; align-items:stretch; margin-bottom:20px;">
+    
+    <!-- Columna Izquierda -->
+    <div class="header-left-content" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+      <div class="hero" style="margin:0;">
+        <div>
+          <h1 style="margin:0 0 6px 0; line-height:1.15;">🎄 Catálogo Navideño TDA Store 🎅</h1>
+          <p style="margin:0;">Elige tus regalos y figuras favoritas, arma tu carrito y envía tu pedido. Del resto nos encargamos nosotros. 🎁✨</p>
+        </div>
+      </div>
+
+      <div class="discount-banner" style="margin:0; background: linear-gradient(135deg, #0D472A 0%, #1B5E20 100%); border: 2px solid #FFD21F; border-radius: 16px; padding: 12px 16px; color: #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+        <div class="discount-banner__title" style="color:#FFD21F; font-weight:800; margin-bottom:8px;">🎁 Entre más compras en Navidad, más ahorras 🎄</div>
+        <div class="discount-tiers" id="discountTiers"></div>
       </div>
     </div>
 
-    <div class="discount-banner">
-      <div class="discount-banner__title">🎁 Entre más compras en Navidad, más ahorras 🎄</div>
-      <div class="discount-tiers" id="discountTiers"></div>
+    <!-- Columna Derecha: Banner Reservas Navideñas Restaurado -->
+    <div class="xmas-promo-banner" style="position:relative; border-radius:20px; border:3px solid #FFD21F; overflow:hidden; background: repeating-linear-gradient(-45deg, #8E1616, #8E1616 18px, #A61C1C 18px, #A61C1C 36px); box-shadow: 0 8px 20px rgba(142,22,22,0.25); padding: 20px 70px 20px 24px; display:flex; flex-direction:column; justify-content:center; color:#FFFFFF;">
+      
+      <div style="display:inline-flex; align-items:center; gap:6px; background:#0D472A; border:1.5px solid #FFD21F; color:#FFFFFF; font-weight:800; font-size:12px; padding:4px 12px; border-radius:999px; width:fit-content; margin-bottom:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">
+        🎅 RESERVAS NAVIDEÑAS 🎁
+      </div>
+
+      <h2 style="margin:0 0 8px 0; font-size:24px; line-height:1.15; color:#FFD21F; text-shadow: 2px 2px 0px #4A0808; font-weight:900;">
+        ¡APARTA TUS FIGURAS PARA LAS FIESTAS!
+      </h2>
+
+      <p style="margin:0; font-size:14px; line-height:1.4; color:#FFF8E7; font-weight:600;">
+        ¿Quieres traer o separar coleccionables para Navidad? 🎄 Es el momento perfecto para asegurar tus regalos. ¡Haz tu reserva ya!
+      </p>
+
+      <!-- Iconos decorativos laterales -->
+      <div style="position:absolute; right:14px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px;">
+        <span style="background:rgba(255,255,255,0.18); border:1.5px solid rgba(255,210,31,0.6); border-radius:12px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:20px;">🎅</span>
+        <span style="background:rgba(255,255,255,0.18); border:1.5px solid rgba(255,210,31,0.6); border-radius:12px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:20px;">🎁</span>
+        <span style="background:rgba(255,255,255,0.18); border:1.5px solid rgba(255,210,31,0.6); border-radius:12px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:20px;">🎄</span>
+      </div>
     </div>
+
   </div>
 
-    <div class="discount-banner">
-      <div class="discount-banner__title">🎉 Entre más compras, más ahorras 😲</div>
-      <div class="discount-tiers" id="discountTiers"></div>
-    </div>
-  </div>
+  <!-- Regla para que en celular se apilen uno debajo del otro -->
+  <style>
+    @media (max-width: 860px) {
+      .header-split-wrapper { grid-template-columns: 1fr !important; }
+    }
+  </style>
 
   <!-- Columna Derecha (Banner Navideño con líneas tipo caramelo rojo y blanco) -->
   <div class="pc-hero-card" style="background: repeating-linear-gradient(45deg, #d32f2f, #d32f2f 20px, #ffffff 20px, #ffffff 40px); border: 3px solid #FFD21F; box-shadow: 0 10px 25px rgba(0,0,0,0.3); position: relative; overflow: hidden;">
@@ -2695,6 +2750,29 @@ if(galleryMain && images.length > 1){
       setTimeout(applyFilters, 80);
     };
   }
+</script>
+
+<!-- Nieve suave navideña -->
+<div id="snow-container"></div>
+<script>
+  (function() {
+    const container = document.getElementById('snow-container');
+    if (!container) return;
+    const flakes = ['❄', '❅', '•'];
+    const totalFlakes = 28; // Cantidad suave para no tapar los productos
+
+    for (let i = 0; i < totalFlakes; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      flake.style.opacity = (Math.random() * 0.45 + 0.25).toFixed(2); // Súper sutil
+      flake.style.animationDuration = (Math.random() * 8 + 8) + 's'; // Caída lenta (8 a 16 seg)
+      flake.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(flake);
+    }
+  })();
 </script>
 </body>
 </html>
