@@ -60,51 +60,88 @@
   padding-right: 45px;
 
 }
-  /* Tarjeta del producto y ficha/resumen de abajo en crema tirando a amarillo */
+ /* Tarjeta del producto y caja del resumen: crema suave limpia */
 .cart-item,
 .order-item,
 .cart-summary,
-.order-summary,
-[class*="cart-item"],
-[class*="summary"] {
-  background: linear-gradient(180deg, #FFFBEB 0%, #FEF08A 100%) !important;
+.order-summary {
+  background: #FFFDF5 !important;
   color: #1E293B !important;
-  border: 1.5px solid #FACC15 !important;
+  border: 1px solid #EAB308 !important;
   border-radius: 14px;
 }
 
-/* Asegura que todo el texto dentro de la tarjeta y la ficha sea oscuro y legible */
+/* Evita cajas/bordes amarillos dobles dentro del producto o el resumen */
+.cart-item > div,
+.order-item > div,
+.cart-summary > div,
+.order-summary > div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Todo el texto dentro de la tarjeta y la ficha bien oscuro y legible */
+.cart-item,
 .cart-item *,
+.order-item,
 .order-item *,
+.cart-summary,
 .cart-summary *,
-.order-summary *,
-[class*="cart-item"] *,
-[class*="summary"] * {
+.order-summary,
+.order-summary * {
   color: #1E293B !important;
   opacity: 1 !important;
 }
 
-/* Resalta el Total en rojo oscuro dentro de la ficha crema-amarilla */
-[class*="summary"] [class*="total"],
-[class*="summary"] [class*="total"] *,
+/* Botón "Quitar" limpio */
+.cart-item button,
+.order-item button {
+  background: transparent !important;
+  border: none !important;
+  color: #7F1D1D !important;
+  font-weight: 700 !important;
+}
+
+/* Botones + y - del carrito */
+.cart-item .qty-btn,
+.order-item .qty-btn,
+.cart-item [class*="qty"] button,
+.order-item [class*="qty"] button {
+  background: #092618 !important;
+  color: #FFFDF7 !important;
+  border-radius: 6px !important;
+}
+
+/* Línea de Total destacada en rojo oscuro */
 .cart-total,
 .cart-total *,
 .order-total,
-.order-total * {
+.order-total *,
+.cart-summary [class*="total"],
+.cart-summary [class*="total"] *,
+.order-summary [class*="total"],
+.order-summary [class*="total"] * {
   color: #7F1D1D !important;
   font-weight: 800 !important;
 }
 
-/* Botón de WhatsApp en rojo */
-[class*="whatsapp"],
+/* Botón principal de WhatsApp en rojo navideño */
 .btn-whatsapp,
-.checkout-btn,
-[class*="drawer"] button[type="submit"],
-[class*="cart"] .btn-primary {
-  background: linear-gradient(135deg, #B91C1C 0%, #7F1D1D 100%) !important;
+.whatsapp-btn,
+[id*="whatsapp"],
+[class*="whatsapp"] {
+  background: linear-gradient(135deg, #B91C1C 0%, #881313 100%) !important;
   color: #FFFFFF !important;
-  border: 2px solid #FACC15 !important;
+  border: 1.5px solid #FACC15 !important;
   font-weight: 700 !important;
+}
+
+.btn-whatsapp *,
+.whatsapp-btn *,
+[id*="whatsapp"] *,
+[class*="whatsapp"] * {
+  color: #FFFFFF !important;
 }
 
   /* 1. Contador de unidades al lado del título ("1981 productos") */
