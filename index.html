@@ -59,7 +59,39 @@
   background-size: 18px;
   padding-right: 45px;
 }
+/* Título principal del hero ("CATÁLOGO NAVIDEÑO TDA STORE") */
+.hero h1,
+.hero .display,
+.hero__title,
+.hero__title span {
+  color: #FFFDF7 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
 
+/* Subtítulo / párrafo debajo del banner y descripción del hero */
+.hero p,
+.hero__subtitle,
+.hero__desc {
+  color: #F1F5F9 !important;
+  opacity: 0.96;
+}
+
+/* Encabezado de catálogo y contador de unidades ("2215 productos") */
+.catalog-header h2,
+.catalog-header .title,
+.catalog-count,
+.catalog__count,
+.products-count,
+[class*="count"] {
+  color: #E2E8F0 !important;
+}
+
+/* Botones / pestañas de categorías inactivas (por si el texto se ve claro sobre fondo claro o apagado) */
+.cat-btn:not(.active):not(.is-active),
+.category-pill:not(.active):not(.is-active),
+.filter-tab:not(.active):not(.is-active) {
+  color: #1E293B !important;
+}
 /* Efecto cuando el usuario pasa el mouse o lo selecciona */
 .custom-select:hover {
   border-color: #1B5E20;
