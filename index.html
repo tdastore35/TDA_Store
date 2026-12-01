@@ -60,6 +60,52 @@
   padding-right: 45px;
 
 }
+  /* Tarjeta del producto y ficha/resumen de abajo en crema tirando a amarillo */
+.cart-item,
+.order-item,
+.cart-summary,
+.order-summary,
+[class*="cart-item"],
+[class*="summary"] {
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF08A 100%) !important;
+  color: #1E293B !important;
+  border: 1.5px solid #FACC15 !important;
+  border-radius: 14px;
+}
+
+/* Asegura que todo el texto dentro de la tarjeta y la ficha sea oscuro y legible */
+.cart-item *,
+.order-item *,
+.cart-summary *,
+.order-summary *,
+[class*="cart-item"] *,
+[class*="summary"] * {
+  color: #1E293B !important;
+  opacity: 1 !important;
+}
+
+/* Resalta el Total en rojo oscuro dentro de la ficha crema-amarilla */
+[class*="summary"] [class*="total"],
+[class*="summary"] [class*="total"] *,
+.cart-total,
+.cart-total *,
+.order-total,
+.order-total * {
+  color: #7F1D1D !important;
+  font-weight: 800 !important;
+}
+
+/* Botón de WhatsApp en rojo */
+[class*="whatsapp"],
+.btn-whatsapp,
+.checkout-btn,
+[class*="drawer"] button[type="submit"],
+[class*="cart"] .btn-primary {
+  background: linear-gradient(135deg, #B91C1C 0%, #7F1D1D 100%) !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FACC15 !important;
+  font-weight: 700 !important;
+}
  /* ===== Carrito / Panel "MI ORDEN" ===== */
 .drawer,
 .cart-drawer,
