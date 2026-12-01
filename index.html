@@ -106,6 +106,47 @@
   border: 2px solid #FACC15 !important;
   font-weight: 700 !important;
 }
+
+  /* 1. Contador de unidades al lado del título ("1981 productos") */
+.catalog-count,
+.catalog__count,
+.section-count,
+.products-count,
+.catalog-header span,
+.section-header span,
+[class*="count"] {
+  color: #F8FAFC !important;
+  opacity: 0.95 !important;
+}
+
+/* 2. Sub-filtros / etiquetas inactivas ("Anime", "TV Series y Películas", etc.) */
+.subcat-btn:not(.active):not(.is-active),
+.subfilter-btn:not(.active):not(.is-active),
+.tag-btn:not(.active):not(.is-active),
+.chip:not(.active):not(.is-active) {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC !important;
+  border-color: rgba(250, 204, 21, 0.45) !important;
+  opacity: 1 !important;
+}
+
+/* 3. Botones principales de categoría inactivos ("Todo", "Variedades", etc.) */
+.cat-btn:not(.active):not(.is-active),
+.category-btn:not(.active):not(.is-active),
+.category-pill:not(.active):not(.is-active),
+.filter-tab:not(.active):not(.is-active) {
+  background-color: #FFFDF7 !important;
+  color: #0F172A !important;
+  border-color: #FACC15 !important;
+  opacity: 1 !important;
+}
+
+.cat-btn:not(.active):not(.is-active) *,
+.category-btn:not(.active):not(.is-active) *,
+.category-pill:not(.active):not(.is-active) *,
+.filter-tab:not(.active):not(.is-active) * {
+  color: #0F172A !important;
+}
  /* ===== Carrito / Panel "MI ORDEN" ===== */
 .drawer,
 .cart-drawer,
