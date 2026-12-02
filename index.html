@@ -24,7 +24,13 @@
 --radius: 20px;
 --banner-black: #C62828; /* Barra superior roja navideña */
 }
-
+button:not(.active):not(.is-active):not([aria-pressed="true"]),
+button:not(.active):not(.is-active):not([aria-pressed="true"]) *,
+[role="tab"]:not([aria-selected="true"]),
+[role="tab"]:not([aria-selected="true"]) * {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
 .hero h1,
 .hero__title,
 .hero-title,
