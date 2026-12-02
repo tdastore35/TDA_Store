@@ -24,25 +24,43 @@
 --radius: 20px;
 --banner-black: #C62828; /* Barra superior roja navideña */
 }
-/* Solo los botones de categorías inactivos, sin tocar "Agregar" ni el carrito */
-button:not(.active):not(.is-active):not([aria-pressed="true"]):not([class*="add" i]):not([id*="add" i]):not([class*="whatsapp" i]):not([id*="whatsapp" i]):not([class*="cart" i]),
-[role="tab"]:not([aria-selected="true"]) {
-  color: #111111 !important;
+  
+/* 1. Botones - y + de cantidad en el carrito -> blanco */
+.qty-btn,
+.qty-btn *,
+button[class*="qty" i],
+button[class*="qty" i] *,
+button[aria-label*="menos" i],
+button[aria-label*="más" i],
+button[aria-label*="restar" i],
+button[aria-label*="sumar" i] {
+  color: #FFFFFF !important;
   opacity: 1 !important;
 }
 
-/* Mantener blanco el texto de "Agregar" y de los botones del carrito */
-.card button,
-[class*="add" i],
-[class*="add" i] *,
-[id*="add" i],
-[id*="add" i] *,
-[class*="drawer"] button,
-[class*="drawer"] button *,
-[class*="cart"] button,
-[class*="cart"] button * {
+/* 2. Botón de enviar cotización por WhatsApp -> blanco */
+button[onclick*="whatsapp" i],
+button[onclick*="send" i],
+button[onclick*="enviar" i],
+button[style*="background:#1B5E20"],
+button[style*="background: #1B5E20"],
+button[style*="var(--red)"] {
   color: #FFFFFF !important;
+  opacity: 1 !important;
 }
+
+/* 3. Botón "... Ver más" en la ficha de producto -> blanco */
+button[onclick*="more" i],
+button[onclick*="ver" i],
+button[onclick*="expand" i],
+button[class*="more" i],
+button[class*="ver" i],
+[class*="modal"] p + button,
+[class*="detail"] p + button {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+  
   
   .hero {
   position: relative;
