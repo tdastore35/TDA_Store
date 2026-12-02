@@ -31,11 +31,7 @@ button[style*="background"]:not(.active):not(.is-active),
 button[class*="add"],
 [id*="add" i],
 [class*="btn-add" i],
-[class*="add-to-cart" i] {
-  color: #FFFFFF !important;
-}
-
-/* Si el botón "Agregar" / "Agregar al pedido" tiene fondo oscuro o rojo, fuerza texto blanco en sus hijos */
+[class*="add-to-cart" i],
 button[class*="add" i] *,
 [class*="add-to-cart" i] *,
 [id*="add" i] * {
@@ -253,42 +249,15 @@ img, svg { display: block; }
   box-shadow: 0 0 20px rgba(0, 168, 59, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1) !important;
 }
 
-/* ===== Cabecera del carrito ("MI ORDEN") en rojo y "X" en blanco ===== */
-.drawer__header,
-.cart-header,
-.order-header,
-[class*="drawer"] [class*="header"],
-[class*="cart"] [class*="header"] {
-  background: #C62828 !important;
-  color: #FFFFFF !important;
-  border-bottom: 2px solid var(--gold) !important;
+/* ===== Botones inactivos y contador de productos ===== */
+button:not(.active):not(.is-active):not([aria-pressed="true"]),
+[role="tab"]:not([aria-selected="true"]) {
+  color: #111111 !important;
 }
 
-.drawer__header *,
-.cart-header *,
-.order-header *,
-[class*="drawer"] [class*="header"] *,
-[class*="cart"] [class*="header"] *,
-[class*="drawer"] [class*="close"],
-[class*="drawer"] button[aria-label*="close" i],
-[class*="drawer"] button[aria-label*="cerrar" i],
-[class*="cart"] [class*="close"] {
-  color: #FFFFFF !important;
-  fill: #FFFFFF !important;
-  stroke: #FFFFFF !important;
-  opacity: 1 !important;
-}
-
-/* ===== Letras sobre la parte verde ("Nombre", "Forma de pago", "Ciudad...") en blanco ===== */
-[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) label,
-[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h2,
-[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h3,
-[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h4,
-[class*="modal"] label,
-[class*="modal"] h2,
-[class*="modal"] h3,
-[class*="modal"] h4 {
-  color: #FFFFFF !important;
+[id*="count" i],
+[class*="count" i] {
+  color: #F8FAFC !important;
   opacity: 1 !important;
 }
 
@@ -337,14 +306,49 @@ img, svg { display: block; }
   opacity: 1 !important;
 }
 
-/* ===== Botones de WhatsApp y confirmación en el carrito/modal con texto blanco ===== */
+/* ===== Cabecera de MI ORDEN en rojo y X en blanco ===== */
+.drawer__header,
+.cart-header,
+.order-header {
+  background: #C62828 !important;
+  color: #FFFFFF !important;
+}
+.drawer__header *,
+.cart-header *,
+.order-header *,
+.drawer__close,
+[class*="drawer"] [class*="close"],
+[class*="drawer"] button[aria-label*="close" i],
+[class*="drawer"] button[aria-label*="cerrar" i] {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* ===== Letras sobre la parte verde ("Nombre", "Forma de pago", "Ciudad...") en blanco ===== */
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item):not([class*="header"]) label,
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item):not([class*="header"]) h3,
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item):not([class*="header"]) h4 {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* ===== Botones de WhatsApp y confirmación en el carrito con texto blanco ===== */
 button[id*="whatsapp" i],
 button[class*="whatsapp" i],
 a[id*="whatsapp" i],
 a[class*="whatsapp" i],
-[class*="drawer"] button,
-[class*="cart"] button,
-[class*="modal"] button {
+[class*="drawer"] > div:last-child button,
+[class*="drawer"] footer button,
+[class*="cart"] > div:last-child button,
+[class*="cart"] footer button,
+button[id*="confirm" i],
+button[class*="confirm" i],
+button[id*="enviar" i],
+button[class*="enviar" i],
+button[id*="cancel" i],
+button[class*="cancel" i] {
   color: #FFFFFF !important;
 }
 
@@ -352,9 +356,16 @@ button[id*="whatsapp" i] *,
 button[class*="whatsapp" i] *,
 a[id*="whatsapp" i] *,
 a[class*="whatsapp" i] *,
-[class*="drawer"] button *,
-[class*="cart"] button *,
-[class*="modal"] button * {
+[class*="drawer"] > div:last-child button *,
+[class*="drawer"] footer button *,
+[class*="cart"] > div:last-child button *,
+[class*="cart"] footer button *,
+button[id*="confirm" i] *,
+button[class*="confirm" i] *,
+button[id*="enviar" i] *,
+button[class*="enviar" i] *,
+button[id*="cancel" i] *,
+button[class*="cancel" i] * {
   color: #FFFFFF !important;
 }
 
@@ -400,6 +411,7 @@ a[class*="whatsapp" i] *,
   height: 16px;
   object-fit: contain;
 }
+  
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
