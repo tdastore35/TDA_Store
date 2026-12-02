@@ -24,6 +24,26 @@
 --radius: 20px;
 --banner-black: #C62828; /* Barra superior roja navideña */
 }
+/* Solo los botones de categorías inactivos, sin tocar "Agregar" ni el carrito */
+button:not(.active):not(.is-active):not([aria-pressed="true"]):not([class*="add" i]):not([id*="add" i]):not([class*="whatsapp" i]):not([id*="whatsapp" i]):not([class*="cart" i]),
+[role="tab"]:not([aria-selected="true"]) {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+/* Mantener blanco el texto de "Agregar" y de los botones del carrito */
+.card button,
+[class*="add" i],
+[class*="add" i] *,
+[id*="add" i],
+[id*="add" i] *,
+[class*="drawer"] button,
+[class*="drawer"] button *,
+[class*="cart"] button,
+[class*="cart"] button * {
+  color: #FFFFFF !important;
+}
+  
   .hero {
   position: relative;
   overflow: hidden;
