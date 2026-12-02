@@ -1973,11 +1973,17 @@ function loadCart(){
   function hideStatus(){
     document.getElementById('statusBanner').style.display = 'none';
   }
+  let toastTimer = null;
+
   function showToast(msg){
     const t = document.getElementById('toast');
+    if(!t) return;
     t.textContent = msg;
     t.classList.add('is-open');
-    setTimeout(()=>t.classList.remove('is-open'), 1800);
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>{
+      t.classList.remove('is-open');
+    }, 2200);
   }
 
   // ---------- Cargar catálogo desde Google Sheets ----------
@@ -2655,7 +2661,7 @@ if(shipping > 0){
   function showCityRequiredAlert() {
     const cityEl = document.getElementById('cityInput');
     const msgTitle = '⚠️ ¡FALTA TU CIUDAD!';
-    const msgBody = 'Antes escribe tu ciudad para calcular el envío';
+    const msgBody = 'Confirma tu ciudad de entrega';
 
     if (cityEl) {
       cityEl.classList.add('city-input-error');
