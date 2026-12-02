@@ -24,7 +24,52 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
+/* ===== Carrito (.drawer): scroll solo en productos, pago/botón fijos y más angosto en PC ===== */
+.drawer {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 100vh !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+}
 
+/* En PC: hacer el menú del carrito más delgado (angosto) para que quepa mejor */
+@media (min-width: 769px) {
+  .drawer {
+    width: 350px !important;
+    max-width: 350px !important;
+  }
+}
+
+/* Contenedor principal interno del carrito: reparte el espacio entre lista con scroll y pie fijo */
+.drawer > div:not([class*="header" i]):not([class*="head" i]) {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Zona de productos: única parte que hace scroll vertical */
+.drawer [class*="items" i],
+.drawer [class*="list" i],
+.drawer [class*="cart-items" i],
+.drawer [class*="order-items" i] {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-right: 4px !important;
+}
+
+/* Zona inferior (pago, ciudad, totales y botón de enviar): queda quieta y visible */
+.drawer [class*="footer" i],
+.drawer [class*="foot" i],
+.drawer [class*="checkout" i]:not(button),
+.drawer [class*="summary" i],
+.drawer #goCheckoutBtn {
+  flex-shrink: 0 !important;
+}
 /* ===== Listado de productos en .drawer: ultra delgado (máximo compactado) ===== */
 .drawer > div > div > div:has(img),
 .drawer [class*="cart-item" i],
