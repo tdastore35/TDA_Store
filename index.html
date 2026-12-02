@@ -24,11 +24,16 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
-/* Compactar contenido del carrito (.drawer) para que se vea más ordenado y con más aire */
-.drawer,
+
+  /* ===== Carrito (.drawer): más compacto, junto y ordenado ===== */
+.drawer {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+}
+
 .drawer * {
   font-size: 13px !important;
-  line-height: 1.3 !important;
+  line-height: 1.25 !important;
 }
 
 .drawer h2,
@@ -37,37 +42,62 @@
   font-size: 15px !important;
 }
 
-.drawer input,
-.drawer select,
-.drawer textarea {
-  padding: 7px 10px !important;
-  margin-bottom: 6px !important;
-}
-
-.drawer [class*="item" i],
-.drawer [class*="row" i],
-.drawer [class*="summary" i],
-.drawer [class*="box" i],
-.drawer [class*="card" i] {
-  padding-top: 7px !important;
-  padding-bottom: 7px !important;
-  margin-top: 6px !important;
-  margin-bottom: 6px !important;
+/* Reducir separación entre productos y cajas internas */
+.drawer [class*="list" i],
+.drawer [class*="items" i] {
   gap: 6px !important;
 }
 
+.drawer [class*="item" i],
+.drawer [class*="card" i],
+.drawer [class*="row" i],
+.drawer [class*="summary" i],
+.drawer [class*="box" i] {
+  padding: 8px 10px !important;
+  margin-top: 4px !important;
+  margin-bottom: 4px !important;
+  gap: 6px 8px !important;
+  border-radius: 10px !important;
+}
+
+/* Imagen más compacta y alineada arriba a la izquierda */
 .drawer img {
-  max-height: 52px !important;
-  max-width: 52px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
   object-fit: contain !important;
+  align-self: flex-start !important;
+}
+
+/* Controles de cantidad (- / +) y "Quitar" más compactos y pegados */
+.drawer .qty-btn,
+.drawer button[class*="qty" i],
+.drawer button[aria-label*="menos" i],
+.drawer button[aria-label*="más" i],
+.drawer button[aria-label*="restar" i],
+.drawer button[aria-label*="sumar" i] {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+}
+
+.drawer input,
+.drawer select,
+.drawer textarea {
+  padding: 6px 9px !important;
+  margin-top: 4px !important;
+  margin-bottom: 6px !important;
+  border-radius: 8px !important;
 }
 
 .drawer #goCheckoutBtn,
 .drawer button[id*="checkout" i] {
-  padding: 10px 14px !important;
-  margin-top: 8px !important;
+  padding: 9px 12px !important;
+  margin-top: 6px !important;
 }
-  
+
 /* Botón "Agregar al pedido" (y botones principales de ficha/modal) en rojo con borde dorado */
 #pdAddBtn,
 [id*="add" i][class*="btn" i],
