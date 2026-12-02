@@ -24,6 +24,90 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
+/* Compactar contenido del carrito (.drawer) para que se vea más ordenado y con más aire */
+.drawer,
+.drawer * {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+
+.drawer h2,
+.drawer h3,
+.drawer .display {
+  font-size: 15px !important;
+}
+
+.drawer input,
+.drawer select,
+.drawer textarea {
+  padding: 7px 10px !important;
+  margin-bottom: 6px !important;
+}
+
+.drawer [class*="item" i],
+.drawer [class*="row" i],
+.drawer [class*="summary" i],
+.drawer [class*="box" i],
+.drawer [class*="card" i] {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  margin-top: 6px !important;
+  margin-bottom: 6px !important;
+  gap: 6px !important;
+}
+
+.drawer img {
+  max-height: 52px !important;
+  max-width: 52px !important;
+  object-fit: contain !important;
+}
+
+.drawer #goCheckoutBtn,
+.drawer button[id*="checkout" i] {
+  padding: 10px 14px !important;
+  margin-top: 8px !important;
+}
+  
+/* Botón "Agregar al pedido" (y botones principales de ficha/modal) en rojo con borde dorado */
+#pdAddBtn,
+[id*="add" i][class*="btn" i],
+.modal__foot .btn-primary,
+#productModalBody .btn-primary {
+  background: linear-gradient(180deg, #D32F2F 0%, #B71C1C 100%) !important;
+  color: #FFFFFF !important;
+  border: 2.5px solid #FFD21F !important;
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+  box-shadow:
+    0 5px 0 #7F0000,
+    0 8px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease !important;
+  opacity: 1 !important;
+}
+
+#pdAddBtn *,
+[id*="add" i][class*="btn" i] *,
+.modal__foot .btn-primary *,
+#productModalBody .btn-primary * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+#pdAddBtn:hover,
+.modal__foot .btn-primary:hover,
+#productModalBody .btn-primary:hover {
+  filter: brightness(1.06) !important;
+  transform: translateY(-1px) !important;
+}
+
+#pdAddBtn:active,
+.modal__foot .btn-primary:active,
+#productModalBody .btn-primary:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 0 #7F0000 !important;
+}
+  
   /* Botón final "Enviar cotización por WhatsApp" -> rojo con borde dorado y texto blanco */
 #goCheckoutBtn,
 button[id*="checkout" i],
