@@ -25,6 +25,35 @@
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
 
+  .city-warning-banner {
+  background: #C62828;
+  color: #FFFFFF;
+  border: 3px solid #FFD21F;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 12px 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.city-warning-banner__title {
+  display: block;
+  font-size: 19px;
+  color: #FFD21F;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.city-input-error {
+  border: 3px solid #FFD21F !important;
+  background-color: #FFF5F5 !important;
+  color: #111111 !important;
+  box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.45) !important;
+}
+
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 
@@ -2610,7 +2639,47 @@ if(shipping > 0){
     el.addEventListener('change', renderDrawer);
   });
   const cityInputEl = document.getElementById('cityInput');
-  if(cityInputEl) cityInputEl.addEventListener('input', renderDrawer);
+
+  function showCityRequiredAlert() {
+    const cityEl = document.getElementById('cityInput');
+    const msgTitle = '⚠️ ¡FALTA TU CIUDAD!';
+    const msgBody = 'Escribe tu ciudad para calcular el envío antes de confirmar tu nombre y enviar por WhatsApp.';
+
+    if (cityEl) {
+      cityEl.classList.add('city-input-error');
+      cityEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      cityEl.focus();
+
+      let banner = document.getElementById('cityWarningBanner');
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'cityWarningBanner';
+        banner.className = 'city-warning-banner';
+        cityEl.insertAdjacentElement('beforebegin', banner);
+      }
+      banner.innerHTML = `<span class="city-warning-banner__title">${msgTitle}</span>${msgBody}`;
+    }
+
+    if (typeof showToast === 'function') {
+      showToast('¡Primero ingresa tu ciudad para calcular el envío!');
+    }
+  }
+
+  function clearCityRequiredAlert() {
+    const cityEl = document.getElementById('cityInput');
+    if (cityEl) cityEl.classList.remove('city-input-error');
+    const banner = document.getElementById('cityWarningBanner');
+    if (banner) banner.remove();
+  }
+
+  if (cityInputEl) {
+    cityInputEl.addEventListener('input', () => {
+      renderDrawer();
+      if (cityInputEl.value.trim().length >= 3) {
+        clearCityRequiredAlert();
+      }
+    });
+  }
 
   // ---------- Drawer open/close ----------
   const overlay = document.getElementById('overlay');
@@ -2634,6 +2703,12 @@ if(shipping > 0){
   // ---------- Checkout modal ----------
   const modalOverlay = document.getElementById('modalOverlay');
   document.getElementById('goCheckoutBtn').addEventListener('click', ()=>{
+    const cityVal = document.getElementById('cityInput') ? document.getElementById('cityInput').value.trim() : '';
+    if (cityVal.length < 3) {
+      showCityRequiredAlert();
+      return;
+    }
+    clearCityRequiredAlert();
     modalOverlay.classList.add('is-open');
   });
   document.getElementById('cancelCheckoutBtn').addEventListener('click', ()=>{
@@ -2641,29 +2716,30 @@ if(shipping > 0){
   });
 
   document.getElementById('sendOrderBtn').addEventListener('click', ()=>{
+    const cityVal = document.getElementById('cityInput').value.trim();
+    if (cityVal.length < 3) {
+      modalOverlay.classList.remove('is-open');
+      showCityRequiredAlert();
+      return;
+    }
+
     const name = document.getElementById('custName').value.trim();
 
-if(name.length < 2){
-  showToast('Ingresa tu nombre');
-  return;
-}
-
-if(document.getElementById('cityInput').value.trim().length < 3){
-  showToast('Ingresa tu ciudad para calcular el envío');
-  return;
-}
+    if(name.length < 2){
+      showToast('Ingresa tu nombre');
+      return;
+    }
 
     const entries = cartEntries();
     const payMethod = getPayMethod();
     const subtotal = cartSubtotal();
-const discount = quantityDiscount();
-const bonificacion = cartBonificacion();
-const productsTotal = subtotal - discount - bonificacion;
-const shipping = shippingCost();
+    const discount = quantityDiscount();
+    const bonificacion = cartBonificacion();
+    const productsTotal = subtotal - discount - bonificacion;
+    const shipping = shippingCost();
     const insurance = codInsurance(productsTotal, shipping);
-    const cityVal = document.getElementById('cityInput').value.trim();
     const deptVal = "";
-    
+
     let msg = `🛒 *Nueva orden - TDA Store*\n\n`;
     msg += `Cliente: ${name || 'No especificado'}\n`;
     if(cityVal) msg += `Ciudad: ${cityVal}\n`;
@@ -2675,9 +2751,9 @@ const shipping = shippingCost();
       msg += `- [${e.product.code || e.product.lot}] ${e.qty}x ${e.product.name}${variantTxt} — ${fmt.format(up)} c/u = ${fmt.format(up*e.qty)}\n`;
     });
     msg += `\nSubtotal: ${fmt.format(subtotal)}\n`;
-if(discount > 0) msg += `Descuento por cantidad: -${fmt.format(discount)}\n`;
-if(bonificacion > 0) msg += `Bonificación: -${fmt.format(bonificacion)}\n`;
-if(shipping > 0) msg += `Envío: ${fmt.format(shipping)}\n`;
+    if(discount > 0) msg += `Descuento por cantidad: -${fmt.format(discount)}\n`;
+    if(bonificacion > 0) msg += `Bonificación: -${fmt.format(bonificacion)}\n`;
+    if(shipping > 0) msg += `Envío: ${fmt.format(shipping)}\n`;
     if(insurance > 0) msg += `Seguro contraentrega: ${fmt.format(insurance)}\n`;
     msg += `*Total: ${fmt.format(cartGrandTotal())}*\n\n`;
     msg += `Por favor confirmar disponibilidad y forma de entrega. ¡Gracias!`;
@@ -2689,7 +2765,6 @@ if(shipping > 0) msg += `Envío: ${fmt.format(shipping)}\n`;
     closeDrawer();
     showToast('¡Orden enviada! Revisa WhatsApp para confirmar.');
   });
-
   // ---------- Product detail modal ----------
   let pdState = null; // { product, mainIndex, variant, qty }
   const productModalOverlay = document.getElementById('productModalOverlay');
