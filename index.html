@@ -25,68 +25,80 @@
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
 
-/* ===== Carrito (.drawer): compacto y junto de verdad ===== */
+/* ===== Carrito (.drawer): listado delgado de productos y resumen pegado ===== */
 .drawer {
   font-size: 12px !important;
-  line-height: 1.2 !important;
+  line-height: 1.18 !important;
 }
 
-/* Todos los hijos directos o internos del carrito sin inflar márgenes ni tamaños */
 .drawer :is(div, section, article, ul, li, p, span, label) {
   font-size: 12px !important;
-  line-height: 1.22 !important;
+  line-height: 1.18 !important;
 }
 
-/* Títulos del carrito y subtítulos como "FORMA DE PAGO" / "CIUDAD DE ENTREGA" */
-.drawer :is(h1, h2, h3, h4, .display) {
-  font-size: 13.5px !important;
-  margin-top: 6px !important;
+/* Filas del resumen (Descuento, Bonificación, Domicilio, Total): bien pegadas */
+.drawer [class*="summary" i] :is(div, p, tr, li, .row),
+.drawer [class*="total" i] :is(div, p, tr, li, .row) {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  gap: 4px !important;
+}
+
+/* Tarjetas/filas de productos: delgadas, juntas y sin tanto aire interno */
+.drawer > div > div > div:has(img),
+.drawer [class*="cart-item" i],
+.drawer [class*="order-item" i],
+.drawer [class*="item" i]:has(img) {
+  display: grid !important;
+  grid-template-columns: 36px 1fr auto !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  gap: 2px 8px !important;
+  padding: 6px 8px !important;
+  margin-top: 4px !important;
   margin-bottom: 4px !important;
-}
-
-/* Tarjetas blancas de productos y caja blanca de resumen: menos relleno y menos separación */
-.drawer > div > div > div,
-.drawer [class*="cart"] > div,
-.drawer [class*="order"] > div,
-.drawer [class*="item"],
-.drawer [class*="summary"],
-.drawer [class*="total"] {
-  padding: 8px 10px !important;
-  margin-top: 5px !important;
-  margin-bottom: 5px !important;
   border-radius: 10px !important;
 }
 
-/* Imagen amarilla / miniatura del producto más compacta */
-.drawer img {
-  width: 38px !important;
-  height: 38px !important;
-  min-width: 38px !important;
-  max-width: 38px !important;
-  max-height: 38px !important;
+/* Miniatura pequeña y compacta */
+.drawer > div > div > div:has(img) img,
+.drawer [class*="item" i] img {
+  grid-row: 1 / span 2 !important;
+  grid-column: 1 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  padding: 2px !important;
+  border-radius: 6px !important;
   object-fit: contain !important;
 }
 
-/* Botones de cantidad (- / +) y de pago más compactos */
+/* Botones de cantidad y quitar más delgados */
 .drawer button {
-  padding: 5px 8px !important;
-  font-size: 12px !important;
+  padding: 3px 7px !important;
+  font-size: 11.5px !important;
+  min-height: 22px !important;
+  line-height: 1 !important;
 }
 
-/* Input de ciudad más compacto */
+/* Inputs de ciudad y bloques intermedios más compactos */
 .drawer input,
 .drawer select {
-  padding: 6px 8px !important;
+  padding: 5px 8px !important;
   font-size: 12px !important;
-  margin-top: 3px !important;
-  margin-bottom: 5px !important;
+  margin-top: 2px !important;
+  margin-bottom: 4px !important;
 }
 
-/* Botón final rojo dorado un poco más compacto */
+/* Botón final rojo dorado delgado y firme */
 .drawer #goCheckoutBtn,
 .drawer button[id*="checkout" i] {
-  padding: 9px 12px !important;
-  font-size: 13px !important;
+  padding: 8px 12px !important;
+  font-size: 12.5px !important;
   margin-top: 6px !important;
 }
 
