@@ -24,42 +24,8 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
-/* ===== CARRITO (.drawer): SOLO PRODUCTOS SCROLLEAN Y PAGO/TOTALES QUEDAN FIJOS ===== */
-.drawer {
-  display: flex !important;
-  flex-direction: column !important;
-  max-height: 100dvh !important;
-  overflow: hidden !important;
-}
 
-@media (min-width: 769px) {
-  .drawer {
-    width: 355px !important;
-    max-width: 355px !important;
-  }
-}
-
-/* Cualquier contenedor intermedio dentro del drawer que envuelva lista + resumen */
-.drawer > div:not(:first-child) {
-  display: flex !important;
-  flex-direction: column !important;
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  overflow: hidden !important;
-}
-
-/* Contenedor de productos: único bloque que hace scroll y ocupa el espacio libre */
-.drawer div:has(> div > img),
-.drawer div:has(> div img),
-.drawer ul:has(img) {
-  flex: 1 1 auto !important;
-  min-height: 90px !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  -webkit-overflow-scrolling: touch !important;
-}
-
-/* Cada fila/producto en la lista: delgada, limpia y sin encimarse */
+/* ===== Listado de productos en .drawer: ultra delgado (máximo compactado) ===== */
 .drawer > div > div > div:has(img),
 .drawer [class*="cart-item" i],
 .drawer [class*="order-item" i],
@@ -70,28 +36,28 @@
   align-items: center !important;
   justify-content: space-between !important;
   gap: 6px !important;
-  padding: 5px 8px !important;
-  margin: 3px 0 !important;
+  padding: 3px 6px !important;
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
   border-radius: 8px !important;
-  min-height: 34px !important;
-  height: auto !important;
-  overflow: visible !important;
-  background: #FFFFFF !important;
+  min-height: 0 !important;
 }
 
+/* Miniatura mínima */
 .drawer > div > div > div:has(img) img,
 .drawer [class*="item" i] img {
-  width: 24px !important;
-  height: 24px !important;
-  min-width: 24px !important;
-  max-width: 24px !important;
-  max-height: 24px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
   flex-shrink: 0 !important;
   padding: 1px !important;
   border-radius: 5px !important;
   object-fit: contain !important;
 }
 
+/* Contenedor interno: todo alineado sin saltos innecesarios */
 .drawer > div > div > div:has(img) > :not(img),
 .drawer [class*="item" i] > :not(img) {
   flex: 1 1 auto !important;
@@ -100,32 +66,35 @@
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 5px !important;
+  gap: 4px !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
+/* Nombre en 1 sola línea con puntos suspensivos (...) */
 .drawer > div > div > div:has(img) :is(h1, h2, h3, h4, p, span, strong, div):first-child,
 .drawer [class*="item" i] :is(h1, h2, h3, h4, p, span, strong, div):first-child {
   font-size: 11px !important;
-  line-height: 1.15 !important;
+  line-height: 1.1 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   display: block !important;
+  -webkit-line-clamp: 1 !important;
   margin: 0 !important;
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
+  max-width: 105px !important;
 }
 
+/* Precio compacto sin partirse */
 .drawer > div > div > div:has(img) * {
   font-size: 11px !important;
-  line-height: 1.15 !important;
+  line-height: 1.1 !important;
   white-space: nowrap !important;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
 
+/* Botones - / + y Quitar diminutos */
 .drawer > div > div > div:has(img) button,
 .drawer [class*="item" i] button {
   padding: 1px 5px !important;
@@ -135,68 +104,119 @@
   height: 18px !important;
   line-height: 1 !important;
   border-radius: 4px !important;
-  flex-shrink: 0 !important;
 }
 
-/* Zona inferior fija (forma de pago, ciudad, resumen y botón): compacta y siempre visible */
-.drawer div:has(#cityInput),
-.drawer div:has(#goCheckoutBtn) {
-  flex: 0 0 auto !important;
-  overflow: visible !important;
-  position: relative !important;
-  z-index: 5 !important;
-  padding-top: 3px !important;
-  padding-bottom: 4px !important;
-}
 
-.drawer :is(h1, h2, h3, h4, label, .display) {
-  font-size: 11px !important;
-  margin-top: 2px !important;
-  margin-bottom: 2px !important;
-  line-height: 1.1 !important;
-}
 
-.drawer input,
-.drawer select {
-  padding: 4px 8px !important;
-  font-size: 11.5px !important;
-  height: 28px !important;
-  margin-top: 1px !important;
-  margin-bottom: 3px !important;
-}
+  
 
-.drawer [class*="summary" i],
-.drawer [class*="total" i] {
-  padding: 5px 9px !important;
-  margin-top: 2px !important;
-  margin-bottom: 2px !important;
-}
-
+/* Filas del resumen (Descuento, Bonificación, Domicilio, Total): bien pegadas */
 .drawer [class*="summary" i] :is(div, p, tr, li, .row),
 .drawer [class*="total" i] :is(div, p, tr, li, .row) {
-  padding-top: 1px !important;
-  padding-bottom: 1px !important;
-  margin: 0 !important;
-  font-size: 11px !important;
-  line-height: 1.15 !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  gap: 4px !important;
 }
 
-.drawer [class*="promo" i],
-.drawer [class*="hint" i],
-.drawer [class*="bonus" i],
-.drawer [class*="tier" i],
-.drawer div[style*="dashed"] {
-  padding: 4px 7px !important;
+/* Tarjetas/filas de productos: delgadas, juntas y sin tanto aire interno */
+.drawer > div > div > div:has(img),
+.drawer [class*="cart-item" i],
+.drawer [class*="order-item" i],
+.drawer [class*="item" i]:has(img) {
+  display: grid !important;
+  grid-template-columns: 36px 1fr auto !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  gap: 2px 8px !important;
+  padding: 6px 8px !important;
+  margin-top: 4px !important;
+  margin-bottom: 4px !important;
+  border-radius: 10px !important;
+}
+
+/* Miniatura pequeña y compacta */
+.drawer > div > div > div:has(img) img,
+.drawer [class*="item" i] img {
+  grid-row: 1 / span 2 !important;
+  grid-column: 1 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  padding: 2px !important;
+  border-radius: 6px !important;
+  object-fit: contain !important;
+}
+
+/* Botones de cantidad y quitar más delgados */
+.drawer button {
+  padding: 3px 7px !important;
+  font-size: 11.5px !important;
+  min-height: 22px !important;
+  line-height: 1 !important;
+}
+
+/* Inputs de ciudad y bloques intermedios más compactos */
+.drawer input,
+.drawer select {
+  padding: 5px 8px !important;
+  font-size: 12px !important;
   margin-top: 2px !important;
-  margin-bottom: 2px !important;
-  font-size: 10.5px !important;
-  line-height: 1.15 !important;
+  margin-bottom: 4px !important;
 }
 
-/* Botones principales (Agregar al pedido y Enviar cotización) en rojo con borde dorado */
+/* Botón final rojo dorado delgado y firme */
+.drawer #goCheckoutBtn,
+.drawer button[id*="checkout" i] {
+  padding: 8px 12px !important;
+  font-size: 12.5px !important;
+  margin-top: 6px !important;
+}
+
+/* Botón "Agregar al pedido" (y botones principales de ficha/modal) en rojo con borde dorado */
 #pdAddBtn,
+[id*="add" i][class*="btn" i],
 .modal__foot .btn-primary,
-#productModalBody .btn-primary,
+#productModalBody .btn-primary {
+  background: linear-gradient(180deg, #D32F2F 0%, #B71C1C 100%) !important;
+  color: #FFFFFF !important;
+  border: 2.5px solid #FFD21F !important;
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+  box-shadow:
+    0 5px 0 #7F0000,
+    0 8px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease !important;
+  opacity: 1 !important;
+}
+
+#pdAddBtn *,
+[id*="add" i][class*="btn" i] *,
+.modal__foot .btn-primary *,
+#productModalBody .btn-primary * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+#pdAddBtn:hover,
+.modal__foot .btn-primary:hover,
+#productModalBody .btn-primary:hover {
+  filter: brightness(1.06) !important;
+  transform: translateY(-1px) !important;
+}
+
+#pdAddBtn:active,
+.modal__foot .btn-primary:active,
+#productModalBody .btn-primary:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 0 #7F0000 !important;
+}
+  
+  /* Botón final "Enviar cotización por WhatsApp" -> rojo con borde dorado y texto blanco */
 #goCheckoutBtn,
 button[id*="checkout" i],
 button[onclick*="whatsapp" i],
@@ -206,53 +226,49 @@ button[onclick*="enviar" i],
 .drawer .btn-primary {
   background: linear-gradient(180deg, #D32F2F 0%, #B71C1C 100%) !important;
   color: #FFFFFF !important;
-  border: 2px solid #FFD21F !important;
-  border-radius: 12px !important;
+  border: 2.5px solid #FFD21F !important;
+  border-radius: 14px !important;
   font-weight: 800 !important;
   box-shadow:
-    0 4px 0 #7F0000,
-    0 6px 14px rgba(0, 0, 0, 0.35),
+    0 5px 0 #7F0000,
+    0 8px 18px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease !important;
   opacity: 1 !important;
 }
 
-#pdAddBtn *,
-.modal__foot .btn-primary *,
-#productModalBody .btn-primary *,
 #goCheckoutBtn *,
+button[id*="checkout" i] *,
+button[onclick*="whatsapp" i] *,
+button[onclick*="send" i] *,
+button[onclick*="enviar" i] *,
+.drawer button[class*="primary" i] *,
 .drawer .btn-primary * {
   color: #FFFFFF !important;
   opacity: 1 !important;
 }
 
-.drawer #goCheckoutBtn,
-.drawer button[id*="checkout" i] {
-  padding: 6px 10px !important;
-  font-size: 12px !important;
-  margin-top: 3px !important;
-  min-height: 34px !important;
-}
-
-#pdAddBtn:hover,
-.modal__foot .btn-primary:hover,
-#productModalBody .btn-primary:hover,
 #goCheckoutBtn:hover,
+button[id*="checkout" i]:hover,
+button[onclick*="whatsapp" i]:hover,
+button[onclick*="send" i]:hover,
+button[onclick*="enviar" i]:hover,
+.drawer button[class*="primary" i]:hover,
 .drawer .btn-primary:hover {
   filter: brightness(1.06) !important;
   transform: translateY(-1px) !important;
 }
 
-#pdAddBtn:active,
-.modal__foot .btn-primary:active,
-#productModalBody .btn-primary:active,
 #goCheckoutBtn:active,
+button[id*="checkout" i]:active,
+button[onclick*="whatsapp" i]:active,
+button[onclick*="send" i]:active,
+button[onclick*="enviar" i]:active,
+.drawer button[class*="primary" i]:active,
 .drawer .btn-primary:active {
   transform: translateY(2px) !important;
   box-shadow: 0 2px 0 #7F0000 !important;
 }
-
-/* Toast con auto-cierre y texto blanco */
 #toast:not(.is-open),
 .toast:not(.is-open) {
   opacity: 0 !important;
@@ -266,7 +282,8 @@ button[onclick*="enviar" i],
   pointer-events: auto !important;
   visibility: visible !important;
 }
-
+  
+  /* Letrero flotante inferior (toast / aviso) -> letra blanca */
 .toast,
 .toast *,
 [class*="toast" i],
@@ -279,8 +296,7 @@ button[onclick*="enviar" i],
   opacity: 1 !important;
 }
 
-/* Aviso de ciudad obligatoria */
-.city-warning-banner {
+  .city-warning-banner {
   background: #C62828;
   color: #FFFFFF;
   border: 3px solid #FFD21F;
