@@ -24,6 +24,59 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
+  /* Botón final "Enviar cotización por WhatsApp" -> rojo con borde dorado y texto blanco */
+#goCheckoutBtn,
+button[id*="checkout" i],
+button[onclick*="whatsapp" i],
+button[onclick*="send" i],
+button[onclick*="enviar" i],
+.drawer button[class*="primary" i],
+.drawer .btn-primary {
+  background: linear-gradient(180deg, #D32F2F 0%, #B71C1C 100%) !important;
+  color: #FFFFFF !important;
+  border: 2.5px solid #FFD21F !important;
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+  box-shadow:
+    0 5px 0 #7F0000,
+    0 8px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease !important;
+  opacity: 1 !important;
+}
+
+#goCheckoutBtn *,
+button[id*="checkout" i] *,
+button[onclick*="whatsapp" i] *,
+button[onclick*="send" i] *,
+button[onclick*="enviar" i] *,
+.drawer button[class*="primary" i] *,
+.drawer .btn-primary * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+#goCheckoutBtn:hover,
+button[id*="checkout" i]:hover,
+button[onclick*="whatsapp" i]:hover,
+button[onclick*="send" i]:hover,
+button[onclick*="enviar" i]:hover,
+.drawer button[class*="primary" i]:hover,
+.drawer .btn-primary:hover {
+  filter: brightness(1.06) !important;
+  transform: translateY(-1px) !important;
+}
+
+#goCheckoutBtn:active,
+button[id*="checkout" i]:active,
+button[onclick*="whatsapp" i]:active,
+button[onclick*="send" i]:active,
+button[onclick*="enviar" i]:active,
+.drawer button[class*="primary" i]:active,
+.drawer .btn-primary:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 0 #7F0000 !important;
+}
 #toast:not(.is-open),
 .toast:not(.is-open) {
   opacity: 0 !important;
