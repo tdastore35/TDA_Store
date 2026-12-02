@@ -24,7 +24,7 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
-/* ===== Carrito (.drawer): scroll SOLO en productos y zona de pago fija y visible ===== */
+/* ===== 1. ESTRUCTURA DEL CARRITO (.drawer): SOLO PRODUCTOS HACEN SCROLL ===== */
 .drawer {
   display: flex !important;
   flex-direction: column !important;
@@ -40,7 +40,6 @@
   }
 }
 
-/* Si hay un contenedor intermedio dentro de .drawer, también lo hacemos flex columna */
 .drawer > div:not(:first-child) {
   display: flex !important;
   flex-direction: column !important;
@@ -49,14 +48,223 @@
   overflow: hidden !important;
 }
 
-/* El contenedor que envuelve los productos (detectado porque tiene imágenes adentro): SOLO este hace scroll */
+/* Contenedor de productos: único bloque con scroll y más espacio disponible */
 .drawer div:has(> div img),
 .drawer ul:has(img) {
   flex: 1 1 auto !important;
-  min-height: 0 !important;
+  min-height: 120px !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   -webkit-overflow-scrolling: touch !important;
+  padding-right: 2px !important;
+}
+
+/* ===== 2. FILAS DE PRODUCTOS: LISTADO LIMPIO, DELGADO Y SIN MONTARSE ===== */
+.drawer > div > div > div:has(img),
+.drawer [class*="cart-item" i],
+.drawer [class*="order-item" i],
+.drawer [class*="item" i]:has(img) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 5px 8px !important;
+  margin: 3px 0 !important;
+  border-radius: 8px !important;
+  min-height: 36px !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: #FFFFFF !important;
+}
+
+.drawer > div > div > div:has(img) img,
+.drawer [class*="item" i] img {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  flex-shrink: 0 !important;
+  padding: 1px !important;
+  border-radius: 5px !important;
+  object-fit: contain !important;
+}
+
+.drawer > div > div > div:has(img) > :not(img),
+.drawer [class*="item" i] > :not(img) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.drawer > div > div > div:has(img) :is(h1, h2, h3, h4, p, span, strong, div):first-child,
+.drawer [class*="item" i] :is(h1, h2, h3, h4, p, span, strong, div):first-child {
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+  margin: 0 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.drawer > div > div > div:has(img) * {
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.drawer > div > div > div:has(img) button,
+.drawer [class*="item" i] button {
+  padding: 1px 5px !important;
+  font-size: 10.5px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  height: 18px !important;
+  line-height: 1 !important;
+  border-radius: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ===== 3. ZONA INFERIOR FIJA MÁS COMPACTA (PARA DARLE ESPACIO A LOS PRODUCTOS) ===== */
+.drawer div:has(#cityInput),
+.drawer div:has(#goCheckoutBtn) {
+  flex: 0 0 auto !important;
+  overflow-y: visible !important;
+  max-height: none !important;
+  position: relative !important;
+  z-index: 5 !important;
+  padding-top: 4px !important;
+  padding-bottom: 6px !important;
+}
+
+/* Títulos "FORMA DE PAGO" y "CIUDAD DE ENTREGA" más pegados */
+.drawer :is(h1, h2, h3, h4, label, .display) {
+  font-size: 11px !important;
+  margin-top: 3px !important;
+  margin-bottom: 2px !important;
+  line-height: 1.1 !important;
+}
+
+/* Botones de forma de pago más delgados */
+.drawer input[name="payMethod"] + label,
+.drawer [class*="pay" i] button,
+.drawer [class*="pay" i] label {
+  padding: 5px 8px !important;
+  font-size: 11.5px !important;
+  min-height: 28px !important;
+}
+
+/* Campo de ciudad más delgado */
+.drawer input,
+.drawer select {
+  padding: 5px 8px !important;
+  font-size: 11.5px !important;
+  height: 30px !important;
+  margin-top: 1px !important;
+  margin-bottom: 4px !important;
+}
+
+/* Cuadro blanco de totales y filas internas bien compactas */
+.drawer [class*="summary" i],
+.drawer [class*="total" i] {
+  padding: 6px 10px !important;
+  margin-top: 3px !important;
+  margin-bottom: 3px !important;
+}
+
+.drawer [class*="summary" i] :is(div, p, tr, li, .row),
+.drawer [class*="total" i] :is(div, p, tr, li, .row) {
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+  margin: 0 !important;
+  font-size: 11.5px !important;
+  line-height: 1.2 !important;
+}
+
+/* Aviso de descuento por piezas más delgado */
+.drawer [class*="promo" i],
+.drawer [class*="hint" i],
+.drawer [class*="bonus" i],
+.drawer [class*="tier" i],
+.drawer div[style*="dashed"] {
+  padding: 4px 8px !important;
+  margin-top: 3px !important;
+  margin-bottom: 3px !important;
+  font-size: 10.5px !important;
+  line-height: 1.15 !important;
+}
+
+/* ===== 4. BOTONES ROJOS CON BORDE DORADO ===== */
+#pdAddBtn,
+[id*="add" i][class*="btn" i],
+.modal__foot .btn-primary,
+#productModalBody .btn-primary,
+#goCheckoutBtn,
+button[id*="checkout" i],
+button[onclick*="whatsapp" i],
+button[onclick*="send" i],
+button[onclick*="enviar" i],
+.drawer button[class*="primary" i],
+.drawer .btn-primary {
+  background: linear-gradient(180deg, #D32F2F 0%, #B71C1C 100%) !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFD21F !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  box-shadow:
+    0 4px 0 #7F0000,
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease !important;
+  opacity: 1 !important;
+}
+
+#pdAddBtn *,
+.modal__foot .btn-primary *,
+#productModalBody .btn-primary *,
+#goCheckoutBtn *,
+.drawer .btn-primary * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+.drawer #goCheckoutBtn,
+.drawer button[id*="checkout" i] {
+  padding: 7px 10px !important;
+  font-size: 12.5px !important;
+  margin-top: 4px !important;
+  min-height: 36px !important;
+}
+
+#pdAddBtn:hover,
+.modal__foot .btn-primary:hover,
+#productModalBody .btn-primary:hover,
+#goCheckoutBtn:hover,
+.drawer .btn-primary:hover {
+  filter: brightness(1.06) !important;
+  transform: translateY(-1px) !important;
+}
+
+#pdAddBtn:active,
+.modal__foot .btn-primary:active,
+#productModalBody .btn-primary:active,
+#goCheckoutBtn:active,
+.drawer .btn-primary:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 0 #7F0000 !important;
 }
 
 /* La parte de abajo (pago, ciudad, resumen y botón): fija, completa y 100% clickeable */
@@ -1605,7 +1813,7 @@ footer { text-align: center; padding: 22px 20px 34px; color: var(--ink-soft); fo
 <div class="filter-container" style="margin: 20px auto; max-width: 600px; text-align: center; padding: 0 15px;">
   <div style="position: relative; display: inline-block; width: 100%; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">
     <select id="subcatFilter" style="width: 100%; padding: 16px 20px; background-color: #FFFFFF; color: #151515; border: 3px solid #00A83B; border-radius: 16px; font-weight: 800; cursor: pointer; font-size: 16px; outline: none; appearance: none; -webkit-appearance: none; -moz-appearance: none; box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);">
-      <option value="">✨ Franquicias ✨</option>
+      <option value="">✨ Catálogo ✨</option>
 <option value="Attack on Titan">Attack on Titan</option>
 <option value="Back to the Future (Volver al Futuro)">Back to the Future (Volver al Futuro)</option>
 <option value="Backrooms">Backrooms</option>
