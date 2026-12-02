@@ -10,327 +10,742 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <style>
   
-:root {
-  --green: #C62828;        /* Rojo Navidad Principal */
-  --green-dark: #FFFFFF;   /* Verde Pino Intenso */
-  --green-light: #2E7D32;  /* Verde Navidad Brillante */
-  --gold: #FFD21F;         /* Dorado Festivo */
-  --cream: #0D472A;        /* Crema Navideño Cálido */
-  --paper: #F5FFFA;
-  --red: #1B5E20;          /* Verde para botones de acción */
-  --ink: #151515;
-  --ink-soft: #4A4A4A;
-  --line: rgba(13, 71, 42, 0.20);
-  --radius: 20px;
-  --banner-black: #C62828; /* Barra superior roja navideña */
+:root{
+
+--green:#C62828; /* Rojo Navidad Principal */
+
+--green-dark:#FFFFFF; /* Verde Pino Intenso */
+
+--green-light:#2E7D32; /* Verde Navidad Brillante */
+
+--gold:#FFD21F; /* Dorado Festivo */
+
+--cream:#0D472A; /* Crema Navideño Cálido (con más color para que resalten las tarjetas blancas) */
+
+--paper:#F5FFFA;
+
+--red:#1B5E20; /* Verde para botones de acción */
+
+--ink:#151515;
+
+--ink-soft: #4A4A4A;
+
+
+
+--line: rgba(13, 71, 42, 0.20);
+
+--radius: 20px;
+
+--banner-black: #C62828; /* Barra superior roja navideña */
+
 }
 
-* { box-sizing: border-box; }
+
+/* 1. Botones sobre fondo rojo o verde (como "Agregar" y "Agregar al pedido") -> letra blanca */
+
+button[style*="background"]:not(.active):not(.is-active),
+
+[class*="add"] button,
+
+button[class*="add"],
+
+[id*="add" i],
+
+[class*="btn-add" i],
+
+[class*="add-to-cart" i] {
+
+color: #FFFFFF !important;
+
+}
+
+
+
+/* Si el botón "Agregar" / "Agregar al pedido" tiene fondo oscuro o rojo, fuerza texto blanco en sus hijos */
+
+button[class*="add" i] *,
+
+[class*="add-to-cart" i] *,
+
+[id*="add" i] * {
+
+color: #FFFFFF !important;
+
+}
+
+
+
+/* 2. Resumen del carrito ("Artículos", "Descuento", "Bonificación", "Domicilio estimado", "Total") -> letras negras sobre fondo claro */
+
+.cart-summary,
+
+.order-summary,
+
+.cart-summary *,
+
+.order-summary *,
+
+[class*="summary"],
+
+[class*="summary"] * {
+
+color: #000000 !important;
+
+opacity: 1 !important;
+
+}
+
+
+
+/* 3. Etiquetas sobre fondo verde oscuro en el carrito ("FORMA DE PAGO", "CIUDAD DE ENTREGA", "MI ORDEN") -> letras blancas */
+
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) label,
+
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h2,
+
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h3,
+
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h4 {
+
+color: #FFFFFF !important;
+
+}
+
+
+
+{ box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 
+
+
 body {
-  background-color: var(--green-dark);
-  background-image:
-    radial-gradient(circle at 50% 18%, rgba(45, 140, 88, 0.28) 0%, rgba(14, 58, 36, 0.14) 45%, rgba(7, 31, 19, 0.96) 85%),
-    radial-gradient(2px 2px at 18% 22%, rgba(255, 255, 255, 0.55), transparent),
-    radial-gradient(2px 2px at 78% 16%, rgba(255, 250, 205, 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 35% 42%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(1.5px 1.5px at 84% 38%, rgba(255, 255, 255, 0.4), transparent),
-    radial-gradient(2px 2px at 12% 65%, rgba(250, 204, 21, 0.35), transparent),
-    radial-gradient(2px 2px at 90% 62%, rgba(255, 255, 255, 0.45), transparent);
-  background-attachment: fixed;
-  color: #F8FAFC;
-  font-family: 'Baloo 2', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  position: relative;
+
+background-color: var(--green-dark);
+
+background-image:
+
+radial-gradient(circle at 50% 18%, rgba(45, 140, 88, 0.28) 0%, rgba(14, 58, 36, 0.14) 45%, rgba(7, 31, 19, 0.96) 85%),
+
+radial-gradient(2px 2px at 18% 22%, rgba(255, 255, 255, 0.55), transparent),
+
+radial-gradient(2px 2px at 78% 16%, rgba(255, 250, 205, 0.5), transparent),
+
+radial-gradient(1.5px 1.5px at 35% 42%, rgba(255, 255, 255, 0.35), transparent),
+
+radial-gradient(1.5px 1.5px at 84% 38%, rgba(255, 255, 255, 0.4), transparent),
+
+radial-gradient(2px 2px at 12% 65%, rgba(250, 204, 21, 0.35), transparent),
+
+radial-gradient(2px 2px at 90% 62%, rgba(255, 255, 255, 0.45), transparent);
+
+background-attachment: fixed;
+
+color: #F8FAFC;
+
+font-family: 'Baloo 2', sans-serif;
+
+-webkit-font-smoothing: antialiased;
+
+position: relative;
+
 }
 
-/* Contenedor de nieve */
+
+
 #snow-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
+
+position: fixed;
+
+top: 0;
+
+left: 0;
+
+width: 100%;
+
+height: 100%;
+
+pointer-events: none;
+
+z-index: 1;
+
+overflow: hidden;
+
 }
+
 .snowflake {
-  position: absolute;
-  top: -10px;
-  color: #FFFFFF;
-  text-shadow: 0 0 4px rgba(13, 71, 42, 0.25);
-  user-select: none;
-  animation: fall linear infinite;
+
+position: absolute;
+
+top: -10px;
+
+color: #FFFFFF;
+
+text-shadow: 0 0 4px rgba(13, 71, 42, 0.25);
+
+user-select: none;
+
+animation: fall linear infinite;
+
 }
+
 @keyframes fall {
-  0% { transform: translateY(-10vh) translateX(0px); }
-  50% { transform: translateY(50vh) translateX(15px); }
-  100% { transform: translateY(105vh) translateX(-10px); }
+
+0% { transform: translateY(-10vh) translateX(0px); }
+
+50% { transform: translateY(50vh) translateX(15px); }
+
+100% { transform: translateY(105vh) translateX(-10px); }
+
 }
+
+
 
 h1, h2, h3, .display {
-  font-family: 'Bungee', sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.3px;
+
+font-family: 'Bungee', sans-serif;
+
+font-weight: 400;
+
+letter-spacing: 0.3px;
+
 }
+
 .mono { font-family: 'JetBrains Mono', monospace; }
+
 a { color: inherit; }
+
 button { font-family: inherit; cursor: pointer; }
+
 img, svg { display: block; }
 
+
+
+/* ===== Texto descriptivo principal ("Elige tus regalos...") ===== */
+
+.hero-subtitle,
+
+.hero__subtitle,
+
+.hero p,
+
+.catalog-subtitle,
+
+[class*="subtitle"],
+
+[class*="lead"] {
+
+color: #F8FAFC !important;
+
+opacity: 1 !important;
+
+}
+
+
+
 /* ===== Top bar ===== */
+
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--banner-black);
-  color: #FFFFFF;
-  border-bottom: 4px solid var(--gold);
+
+position: sticky;
+
+top: 0;
+
+z-index: 40;
+
+background: var(--banner-black);
+
+color: #FFFFFF;
+
+border-bottom: 4px solid var(--gold);
+
 }
+
 .topbar__inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 20px;
-  gap: 16px;
+
+max-width: 1180px;
+
+margin: 0 auto;
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+padding: 10px 20px;
+
+gap: 16px;
+
 }
+
 .brand { display: flex; align-items: center; gap: 12px; }
+
 .brand__badge {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 2px solid var(--gold);
-  background: #000000;
-  flex-shrink: 0;
-  object-fit: contain;
+
+width: 46px;
+
+height: 46px;
+
+border-radius: 50%;
+
+border: 2px solid var(--gold);
+
+background: #000000;
+
+flex-shrink: 0;
+
+object-fit: contain;
+
 }
+
 .brand__text .display,
+
 .brand .display,
+
 .topbar .display {
-  font-size: 19px;
-  line-height: 1;
-  color: #FFFFFF !important;
+
+font-size: 19px;
+
+line-height: 1;
+
+color: #FFFFFF !important;
+
 }
+
 .brand__text .sub {
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-top: 3px;
+
+font-size: 11px;
+
+letter-spacing: 1.5px;
+
+color: var(--gold);
+
+text-transform: uppercase;
+
+margin-top: 3px;
+
 }
+
+
 
 .cart-btn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--gold);
-  color: #111111;
-  border: none;
-  border-radius: 999px;
-  padding: 10px 18px 10px 14px;
-  font-weight: 700;
-  font-size: 14px;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
-  transition: transform 0.12s ease;
+
+position: relative;
+
+display: flex;
+
+align-items: center;
+
+gap: 8px;
+
+background: var(--gold);
+
+color: #111111;
+
+border: none;
+
+border-radius: 999px;
+
+padding: 10px 18px 10px 14px;
+
+font-weight: 700;
+
+font-size: 14px;
+
+box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+
+transition: transform 0.12s ease;
+
 }
+
 .cart-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18); }
+
 .cart-btn__count {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  background: var(--red);
-  color: #FFFFFF;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  min-width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #FFFFFF;
-  padding: 0 4px;
+
+position: absolute;
+
+top: -8px;
+
+right: -8px;
+
+background: var(--red);
+
+color: #FFFFFF;
+
+font-family: 'JetBrains Mono', monospace;
+
+font-size: 11px;
+
+font-weight: 700;
+
+min-width: 20px;
+
+height: 20px;
+
+border-radius: 999px;
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+border: 2px solid #FFFFFF;
+
+padding: 0 4px;
+
 }
 
-/* ===== Hero strip ===== */
-.hero {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 28px 20px 8px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-.hero__badge { width: 76px; height: 76px; flex-shrink: 0; object-fit: contain; }
-.hero h1 { font-size: 26px; margin: 0 0 4px; color: #FFFFFF; }
-.hero p { margin: 0; color: #F8FAFC !important; font-size: 15px; max-width: 60ch; opacity: 1 !important; }
 
-/* ===== Botones sobre fondo rojo/verde ("Agregar" / "Agregar al pedido") ===== */
-button[style*="background"]:not(.active):not(.is-active),
-[class*="add"] button,
-button[class*="add"],
-[id*="add" i],
-[class*="btn-add" i],
-[class*="add-to-cart" i],
-button[class*="add" i] *,
-[class*="add-to-cart" i] *,
-[id*="add" i] * {
-  color: #FFFFFF !important;
+
+/* ===== Selector desplegable ===== */
+
+.custom-select {
+
+width: 100%;
+
+padding: 12px 45px 12px 18px;
+
+background-color: #FFFDF7;
+
+border: 2px solid #00A83B;
+
+border-radius: 16px;
+
+color: #111111;
+
+font-family: inherit;
+
+font-size: 15px;
+
+font-weight: 600;
+
+outline: none;
+
+appearance: none;
+
+-webkit-appearance: none;
+
+-moz-appearance: none;
+
+cursor: pointer;
+
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+transition: all 0.2s ease;
+
+background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300A83B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+
+background-repeat: no-repeat;
+
+background-position: right 15px center;
+
+background-size: 18px;
+
 }
 
-/* ===== Carrito y modal de nombre ===== */
+.custom-select:hover { border-color: #1B5E20; }
+
+.custom-select:focus {
+
+border-color: var(--gold);
+
+box-shadow: 0 0 12px rgba(255, 210, 31, 0.4);
+
+}
+
+
+
+/* ===== Fichas de producto (fondo claro con texto oscuro) ===== */
+
+.card {
+
+background-color: #FFFDF5 !important;
+
+color: #111111 !important;
+
+transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+
+}
+
+.card *,
+
+.card h1, .card h2, .card h3, .card h4,
+
+.card p, .card span, .card small, .card label {
+
+color: #111111 !important;
+
+}
+
+.card:hover,
+
+.card.is-touched {
+
+transform: translateY(-4px) scale(1.01) !important;
+
+border-color: #00A83B !important;
+
+box-shadow: 0 0 20px rgba(0, 168, 59, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+
+}
+
+
+
+/* ===== Botones inactivos y contador de productos ===== */
+
+button:not(.active):not(.is-active):not([aria-pressed="true"]),
+
+[role="tab"]:not([aria-selected="true"]) {
+
+color: #111111 !important;
+
+}
+
+
+
+[id*="count" i],
+
+[class*="count" i] {
+
+color: #F8FAFC !important;
+
+opacity: 1 !important;
+
+}
+
+
+
+/* ===== Carrito: contraste invertido para evitar negro/negro o blanco/blanco ===== */
+
 [class*="drawer"],
+
 [class*="cart-panel"],
+
 [class*="order-panel"] {
-  background-color: #092618 !important;
-  color: #F8FAFC !important;
+
+background-color: #092618 !important;
+
+color: #F8FAFC !important;
+
 }
 
-/* 1. Cabecera del carrito ("MI ORDEN") en rojo y "X" en blanco */
-.drawer__header,
-.cart-header,
-.order-header,
-[class*="drawer"] [class*="header"],
-[class*="cart"] [class*="header"] {
-  background: #C62828 !important;
-  color: #FFFFFF !important;
-  border-bottom: 2px solid var(--gold) !important;
+
+
+[class*="drawer"] label,
+
+[class*="drawer"] h3,
+
+[class*="drawer"] h4,
+
+[class*="cart-panel"] label,
+
+[class*="cart-panel"] h3,
+
+[class*="cart-panel"] h4 {
+
+color: #F8FAFC !important;
+
 }
 
-.drawer__header *,
-.cart-header *,
-.order-header *,
-[class*="drawer"] [class*="header"] *,
-[class*="cart"] [class*="header"] *,
-[class*="drawer"] [class*="close"],
-[class*="drawer"] button[aria-label*="close" i],
-[class*="drawer"] button[aria-label*="cerrar" i],
-[class*="cart"] [class*="close"] {
-  color: #FFFFFF !important;
-  fill: #FFFFFF !important;
-  stroke: #FFFFFF !important;
-  opacity: 1 !important;
-}
 
-/* 2. Letras sobre la parte verde ("Nombre", "Forma de pago", "Ciudad...") en blanco */
-[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) label,
-[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h2,
-[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h3,
-[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h4,
-[class*="modal"] label,
-[class*="modal"] h2,
-[class*="modal"] h3,
-[class*="modal"] h4 {
-  color: #FFFFFF !important;
-  opacity: 1 !important;
-}
 
-/* 3. Tarjeta de producto y recuadro de descuento/resumen con texto negro legible */
+/* Tarjeta del producto y resumen del carrito: fondo claro con letras oscuras */
+
 .cart-item,
+
 .order-item,
+
 .cart-summary,
+
 .order-summary {
-  background: #FFFDF5 !important;
-  color: #000000 !important;
-  border: 1.5px solid #EAB308 !important;
-  border-radius: 14px;
+
+background: #FFFDF5 !important;
+
+color: #111111 !important;
+
+border: 1.5px solid #EAB308 !important;
+
+border-radius: 14px;
+
 }
+
+
 
 .cart-item > div,
+
 .order-item > div,
+
 .cart-summary > div,
+
 .order-summary > div {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+
+background: transparent !important;
+
+border: none !important;
+
+box-shadow: none !important;
+
 }
+
+
 
 .cart-item,
+
 .cart-item *,
+
 .order-item,
+
 .order-item *,
+
 .cart-summary,
+
 .cart-summary *,
+
 .order-summary,
+
 .order-summary *,
-[class*="summary"],
-[class*="summary"] *,
-[class*="discount"],
-[class*="discount"] *,
-[class*="total"],
-[class*="total"] *,
-[class*="drawer"] [style*="dashed"],
-[class*="drawer"] [style*="dashed"] * {
-  color: #000000 !important;
-  opacity: 1 !important;
+
+[class*="summary"] p,
+
+[class*="summary"] span,
+
+[class*="summary"] div,
+
+[class*="summary"] strong,
+
+[class*="summary"] b,
+
+[class*="summary"] small,
+
+[class*="drawer"] [class*="summary"] * {
+
+color: #111111 !important;
+
+opacity: 1 !important;
+
 }
 
-/* 4. Botones de WhatsApp y confirmación en el carrito/modal con texto blanco */
+
+
+/* ===== Botón de WhatsApp en rojo ===== */
+
 button[id*="whatsapp" i],
+
 button[class*="whatsapp" i],
+
 a[id*="whatsapp" i],
+
 a[class*="whatsapp" i],
-[class*="drawer"] button,
-[class*="cart"] button,
-[class*="modal"] button,
-button[id*="whatsapp" i] *,
-button[class*="whatsapp" i] *,
-a[id*="whatsapp" i] *,
-a[class*="whatsapp" i] *,
-[class*="drawer"] button *,
-[class*="cart"] button *,
-[class*="modal"] button * {
-  color: #FFFFFF !important;
+
+[class*="drawer"] > div:last-child button,
+
+[class*="drawer"] footer button,
+
+[class*="cart"] > div:last-child button,
+
+[class*="cart"] footer button {
+
+background: #C81E1E !important;
+
+background-color: #C81E1E !important;
+
+background-image: none !important;
+
+color: #FFFFFF !important;
+
+border: 2px solid var(--gold) !important;
+
+font-weight: 700 !important;
+
 }
 
-/* Botón "Quitar" dentro de la tarjeta crema en rojo oscuro legible */
-.cart-item button:not(.qty-btn),
-.order-item button:not(.qty-btn),
-.cart-item button:not(.qty-btn) *,
-.order-item button:not(.qty-btn) * {
-  color: #7F1D1D !important;
+
+
+button[id*="whatsapp" i] *,
+
+button[class*="whatsapp" i] *,
+
+a[id*="whatsapp" i] *,
+
+a[class*="whatsapp" i] *,
+
+[class*="drawer"] > div:last-child button *,
+
+[class*="drawer"] footer button * {
+
+color: #FFFFFF !important;
+
 }
+
+
 
 /* ===== Footer sociales ===== */
+
 .footer-socials {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
+
+display: flex;
+
+justify-content: center;
+
+gap: 14px;
+
+margin-bottom: 12px;
+
+flex-wrap: wrap;
+
 }
+
 .social-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1.5px solid #00A83B;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+
+display: flex;
+
+align-items: center;
+
+gap: 6px;
+
+background: var(--paper);
+
+color: var(--ink);
+
+border: 1.5px solid #00A83B;
+
+padding: 7px 14px;
+
+border-radius: 999px;
+
+font-size: 12.5px;
+
+font-weight: 700;
+
+text-decoration: none;
+
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+
+transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+
 }
+
 .social-btn:hover {
-  transform: translateY(-2px);
-  background: #B91C1C;
-  color: #FFFFFF;
-  border-color: var(--gold);
+
+transform: translateY(-2px);
+
+background: #B91C1C;
+
+color: #FFFFFF;
+
+border-color: var(--gold);
+
 }
+
 .social-btn img {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
+
+width: 16px;
+
+height: 16px;
+
+object-fit: contain;
+
 }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
