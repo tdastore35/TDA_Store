@@ -24,6 +24,20 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
+#toast:not(.is-open),
+.toast:not(.is-open) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+#toast.is-open,
+.toast.is-open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+  
   /* Letrero flotante inferior (toast / aviso) -> letra blanca */
 .toast,
 .toast *,
@@ -1979,6 +1993,7 @@ function loadCart(){
     const t = document.getElementById('toast');
     if(!t) return;
     t.textContent = msg;
+    t.style.display = '';
     t.classList.add('is-open');
     if(toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(()=>{
@@ -2679,7 +2694,7 @@ if(shipping > 0){
     }
 
     if (typeof showToast === 'function') {
-      showToast('¡Primero ingresa tu ciudad para calcular el envío!');
+      showToast('Confirma tu ciudad de entrega');
     }
   }
 
