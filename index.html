@@ -11,21 +11,56 @@
 <style>
   
 :root {
---green: #C62828; /* Rojo Navidad Principal */
---green-dark: #FFFFFF; /* Verde Pino Intenso */
---green-light: #2E7D32; /* Verde Navidad Brillante */
---gold: #FFD21F; /* Dorado Festivo */
---cream: #0D472A; /* Crema Navideño Cálido */
---paper: #F5FFFA;
---red: #1B5E20; /* Verde para botones de acción */
---ink: #151515;
---ink-soft: #4A4A4A;
---line: rgba(13, 71, 42, 0.20);
---radius: 20px;
---banner-black: #C62828; /* Barra superior roja navideña */
+  --green: #C62828;        /* Rojo Navidad Principal */
+  --green-dark: #0D472A;   /* Verde Pino Intenso */
+  --green-light: #2E7D32;  /* Verde Navidad Brillante */
+  --gold: #FFD21F;         /* Dorado Festivo */
+  --cream: #0D472A;        /* Crema Navideño Cálido */
+  --paper: #F5FFFA;
+  --red: #1B5E20;          /* Verde para botones de acción */
+  --ink: #151515;
+  --ink-soft: #4A4A4A;
+  --line: rgba(13, 71, 42, 0.20);
+  --radius: 20px;
+  --banner-black: #C62828; /* Barra superior roja navideña */
 }
-  
-/* 1. Botones - y + de cantidad en el carrito -> blanco */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background-color: var(--green-dark);
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(45, 140, 88, 0.28) 0%, rgba(14, 58, 36, 0.14) 45%, rgba(7, 31, 19, 0.96) 85%),
+    radial-gradient(2px 2px at 18% 22%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(2px 2px at 78% 16%, rgba(255, 250, 205, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 35% 42%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 84% 38%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 12% 65%, rgba(250, 204, 21, 0.35), transparent),
+    radial-gradient(2px 2px at 90% 62%, rgba(255, 255, 255, 0.45), transparent);
+  background-attachment: fixed;
+  color: #F8FAFC;
+  font-family: 'Baloo 2', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+  /* 1. Categorías inactivas en negro, activa en blanco */
+.patch:not(.is-active),
+.patch:not(.is-active) *,
+.chip:not(.is-active),
+.chip:not(.is-active) * {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+.patch.is-active,
+.patch.is-active * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* 2. Botones -, +, WhatsApp y "... Ver más" en blanco */
 .qty-btn,
 .qty-btn *,
 button[class*="qty" i],
@@ -33,23 +68,13 @@ button[class*="qty" i] *,
 button[aria-label*="menos" i],
 button[aria-label*="más" i],
 button[aria-label*="restar" i],
-button[aria-label*="sumar" i] {
-  color: #FFFFFF !important;
-  opacity: 1 !important;
-}
-
-/* 2. Botón de enviar cotización por WhatsApp -> blanco */
+button[aria-label*="sumar" i],
 button[onclick*="whatsapp" i],
 button[onclick*="send" i],
 button[onclick*="enviar" i],
 button[style*="background:#1B5E20"],
 button[style*="background: #1B5E20"],
-button[style*="var(--red)"] {
-  color: #FFFFFF !important;
-  opacity: 1 !important;
-}
-
-/* 3. Botón "... Ver más" en la ficha de producto -> blanco */
+button[style*="var(--red)"],
 button[onclick*="more" i],
 button[onclick*="ver" i],
 button[onclick*="expand" i],
@@ -60,20 +85,26 @@ button[class*="ver" i],
   color: #FFFFFF !important;
   opacity: 1 !important;
 }
-  
-  
-  .hero {
-  position: relative;
-  overflow: hidden;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%230D472A' stroke-opacity='0.09' stroke-width='2'%3E%3Cpolygon points='22,12 12,32 32,32'/%3E%3Cpolygon points='22,22 10,44 34,44'/%3E%3Cline x1='22' y1='44' x2='22' y2='50'/%3E%3Ccircle cx='66' cy='24' r='4'/%3E%3Cpath d='M66 14v20M56 24h20'/%3E%3Ccircle cx='65' cy='62' r='7'/%3E%3Ccircle cx='65' cy='76' r='9'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: repeat;
+
+/* 3. Encabezado del catálogo en verde y contador en blanco */
+.catalog-header,
+.section-header,
+.category-header,
+[class*="catalog"] > div:first-child:has([id*="count" i], [class*="count" i]),
+[class*="section"] > div:first-child:has([id*="count" i], [class*="count" i]) {
+  background-color: #0D472A !important;
+  color: #FFFFFF !important;
 }
 
-.hero > * {
-  position: relative;
-  z-index: 1;
+[id*="count" i],
+[class*="count" i],
+[id*="count" i] *,
+[class*="count" i] * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
 }
 
+/* 4. Título principal del hero en negro */
 .hero h1,
 .hero__title,
 .hero-title,
