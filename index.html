@@ -24,6 +24,18 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
+  /* Letrero flotante inferior (toast / aviso) -> letra blanca */
+.toast,
+.toast *,
+[class*="toast" i],
+[class*="toast" i] *,
+[id*="toast" i],
+[id*="toast" i] *,
+[role="status"],
+[role="status"] * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
 
   .city-warning-banner {
   background: #C62828;
@@ -2643,7 +2655,7 @@ if(shipping > 0){
   function showCityRequiredAlert() {
     const cityEl = document.getElementById('cityInput');
     const msgTitle = '⚠️ ¡FALTA TU CIUDAD!';
-    const msgBody = 'Escribe tu ciudad para calcular el envío antes de confirmar tu nombre y enviar por WhatsApp.';
+    const msgBody = 'Antes escribe tu ciudad para calcular el envío';
 
     if (cityEl) {
       cityEl.classList.add('city-input-error');
