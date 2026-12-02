@@ -25,6 +25,42 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
+  
+  /* 1. Botones sobre fondo rojo o verde (como "Agregar" y "Agregar al pedido") -> letra blanca */
+button[style*="background"]:not(.active):not(.is-active),
+[class*="add"] button,
+button[class*="add"],
+[id*="add" i],
+[class*="btn-add" i],
+[class*="add-to-cart" i] {
+  color: #FFFFFF !important;
+}
+
+/* Si el botón "Agregar" / "Agregar al pedido" tiene fondo oscuro o rojo, fuerza texto blanco en sus hijos */
+button[class*="add" i] *,
+[class*="add-to-cart" i] *,
+[id*="add" i] * {
+  color: #FFFFFF !important;
+}
+
+/* 2. Resumen del carrito ("Artículos", "Descuento", "Bonificación", "Domicilio estimado", "Total") -> letras negras sobre fondo claro */
+.cart-summary,
+.order-summary,
+.cart-summary *,
+.order-summary *,
+[class*="summary"],
+[class*="summary"] * {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* 3. Etiquetas sobre fondo verde oscuro en el carrito ("FORMA DE PAGO", "CIUDAD DE ENTREGA", "MI ORDEN") -> letras blancas */
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) label,
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h2,
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h3,
+[class*="drawer"] > div:not([class*="summary"]):not(.cart-item):not(.order-item) h4 {
+  color: #FFFFFF !important;
+}
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
