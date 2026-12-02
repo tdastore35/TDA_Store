@@ -23,7 +23,28 @@
   --radius: 20px;
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
+  .catalog-header,
+.section-header,
+.category-header,
+[class*="catalog"] > div:first-child:has([id*="count" i], [class*="count" i]),
+[class*="section"] > div:first-child:has([id*="count" i], [class*="count" i]) {
+  background-color: #0D472A !important;
+  color: #FFFFFF !important;
+}
+  
+[id*="count" i],
+[class*="count" i],
+[id*="count" i] *,
+[class*="count" i] * {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
 
+
+
+
+
+  
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 
