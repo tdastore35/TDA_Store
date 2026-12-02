@@ -25,70 +25,85 @@
   --banner-black: #C62828; /* Barra superior roja navideña */
 }
 
-/* ===== Listado de productos en .drawer: tipo lista pequeña y compacta ===== */
+/* ===== Listado de productos en .drawer: ultra delgado (máximo compactado) ===== */
 .drawer > div > div > div:has(img),
 .drawer [class*="cart-item" i],
 .drawer [class*="order-item" i],
 .drawer [class*="item" i]:has(img) {
   display: flex !important;
   flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 8px !important;
-  padding: 6px 8px !important;
-  margin-top: 4px !important;
-  margin-bottom: 4px !important;
-  border-radius: 10px !important;
+  gap: 6px !important;
+  padding: 3px 6px !important;
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+  border-radius: 8px !important;
   min-height: 0 !important;
 }
 
-/* Miniatura pequeña */
+/* Miniatura mínima */
 .drawer > div > div > div:has(img) img,
 .drawer [class*="item" i] img {
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  max-width: 34px !important;
-  max-height: 34px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
   flex-shrink: 0 !important;
-  padding: 2px !important;
-  border-radius: 6px !important;
+  padding: 1px !important;
+  border-radius: 5px !important;
   object-fit: contain !important;
 }
 
-/* Contenedor de texto/controles del producto: ocupa el ancho libre sin partirse en columnas angostas */
+/* Contenedor interno: todo alineado sin saltos innecesarios */
 .drawer > div > div > div:has(img) > :not(img),
 .drawer [class*="item" i] > :not(img) {
   flex: 1 1 auto !important;
   min-width: 0 !important;
   display: flex !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 4px 8px !important;
+  gap: 4px !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-/* Nombre del producto más compacto (máximo 2 líneas) */
+/* Nombre en 1 sola línea con puntos suspensivos (...) */
 .drawer > div > div > div:has(img) :is(h1, h2, h3, h4, p, span, strong, div):first-child,
 .drawer [class*="item" i] :is(h1, h2, h3, h4, p, span, strong, div):first-child {
-  font-size: 11.5px !important;
-  line-height: 1.2 !important;
-  display: -webkit-box !important;
-  -webkit-line-clamp: 2 !important;
-  -webkit-box-orient: vertical !important;
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
   overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+  -webkit-line-clamp: 1 !important;
   margin: 0 !important;
+  max-width: 105px !important;
 }
 
-/* Botones de cantidad y quitar pequeños */
+/* Precio compacto sin partirse */
+.drawer > div > div > div:has(img) * {
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Botones - / + y Quitar diminutos */
 .drawer > div > div > div:has(img) button,
 .drawer [class*="item" i] button {
-  padding: 2px 6px !important;
-  font-size: 11px !important;
-  min-height: 20px !important;
+  padding: 1px 5px !important;
+  font-size: 10.5px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  height: 18px !important;
   line-height: 1 !important;
+  border-radius: 4px !important;
 }
 
 
