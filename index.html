@@ -782,10 +782,10 @@
     </div>
   </div>
 
- <!-- ===== ESTRUCTURA PRINCIPAL DE LA CABECERA ===== -->
+<!-- ===== ESTRUCTURA PRINCIPAL DE LA CABECERA ===== -->
 <div class="store-header-wrapper">
-  
-  <!-- Columna Izquierda (Tu contenido original intacto) -->
+
+  <!-- Columna Izquierda -->
   <div class="header-left-content">
     <div class="hero">
       <div>
@@ -800,50 +800,45 @@
     </div>
   </div>
 
-  <!-- Columna Derecha (Banner Navideño con líneas tipo caramelo rojo y blanco) -->
-  <div class="pc-hero-card" style="background: repeating-linear-gradient(45deg, #d32f2f, #d32f2f 20px, #ffffff 20px, #ffffff 40px); border: 3px solid #FFD21F; box-shadow: 0 10px 25px rgba(0,0,0,0.3); position: relative; overflow: hidden;">
-    <!-- Capa semitransparente oscura para que el texto resalte perfectamente sobre las líneas rojas y blancas -->
-    <div style="position: absolute; inset: 0; background: rgba(10, 31, 18, 0.82);"></div>
-    
-    <div class="hero-content" style="position: relative; z-index: 2;">
-      <span class="hero-badge" style="background-color: #E52B2B; color: #FFFFFF; box-shadow: 0 3px 8px rgba(229, 43, 43, 0.4);">🎅 RESERVAS NAVIDEÑAS 🎁</span>
-      <h2 style="color: #FFD21F; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">¡Aparta tus figuras para las fiestas!</h2>
-      <p style="color: #FFF1C2; font-weight: 600;">¿Quieres traer o separar coleccionables para Navidad? 🎄 Es el momento perfecto para asegurar tus regalos. ¡Haz tu reserva ya!</p>
+  <!-- Columna Derecha (Banner de temporada SOLO para PC) -->
+  <div class="pc-hero-card pc-hero-card--season">
+    <div class="hero-content">
+      <span class="hero-badge">⚡ NUEVA TEMPORADA ⚡</span>
+      <h2>¡Bienvenidos a una nueva temporada de figuras!</h2>
+      <p>Llegaron referencias frescas, bloques y coleccionables para armar tu vitrina. Revisa el catálogo y aparta los tuyos.</p>
     </div>
-    <div class="hero-decor" style="position: relative; z-index: 2;">
-      <div class="floating-icon" style="background: rgba(229, 43, 43, 0.3); border-color: rgba(229, 43, 43, 0.6);">🎅</div>
-      <div class="floating-icon" style="background: rgba(255, 210, 31, 0.3); border-color: rgba(255, 210, 31, 0.6);">🎁</div>
-      <div class="floating-icon" style="background: rgba(111, 224, 90, 0.3); border-color: rgba(111, 224, 90, 0.6);">🎄</div>
+    <div class="hero-decor">
+      <div class="floating-icon">🔥</div>
+      <div class="floating-icon">🧩</div>
+      <div class="floating-icon">⭐</div>
     </div>
   </div>
 
 </div>
 
-
 <!-- ===== ESTILOS CSS COMPLETOS ===== -->
 <style>
   /* Por defecto (Celular): Todo se muestra en columna vertical normal */
+  <style>
   .store-header-wrapper {
     display: flex;
     flex-direction: column;
     width: 100%;
   }
 
-  /* En celular ocultamos la tarjeta de PC para respetar tu diseño original */
   .pc-hero-card {
     display: none;
   }
 
-  /* 📱 EN CELULAR: Hacemos que SOLO el título principal se vea un poco más grande y destacado */
+  /* Celular: solo el título un poco más marcado */
   @media (max-width: 768px) {
     .hero h1 {
-      font-size: 26px !important; /* Título un poco más grande en cel */
+      font-size: 26px !important;
       font-weight: 900;
     }
-    /* El resto (párrafo y banner de descuentos) se queda 100% intacto como lo tenías */
   }
 
-  /* 💻 EN PC (Pantallas mayores a 768px): Proporción ajustada y textos más grandes para PC */
+  /* PC: misma proporción y tamaños limpios de la captura */
   @media (min-width: 769px) {
     .store-header-wrapper {
       display: grid;
@@ -855,22 +850,32 @@
       padding: 0 15px;
     }
 
-    .pc-hero-card {
+    .pc-hero-card--season {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(135deg, #0a1f12 0%, #004d20 100%);
-      border: 3px solid #00A83B;
+      position: relative;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.04) 18px,
+          transparent 18px,
+          transparent 36px
+        ),
+        linear-gradient(135deg, #0a1f12 0%, #004d20 100%);
+      border: 3px solid #FFD21F;
       border-radius: 20px;
       padding: 24px 28px;
       color: #FFFFFF;
-      box-shadow: 0 10px 25px rgba(0, 168, 59, 0.25);
+      box-shadow: 0 10px 25px rgba(0, 168, 59, 0.22);
       gap: 15px;
     }
 
-    /* 🔍 Tamaños ampliados exclusivos para PC */
     .hero h1 {
-      font-size: 30px !important;
+      font-size: 32px !important;
+      line-height: 1.1;
       font-weight: 900;
     }
 
@@ -885,7 +890,6 @@
     }
   }
 
-  /* Estilos internos de la tarjeta animada de PC */
   .hero-badge {
     background-color: #FFD21F;
     color: #151515;
@@ -897,22 +901,23 @@
     letter-spacing: 0.5px;
     display: inline-block;
     margin-bottom: 8px;
-    box-shadow: 0 3px 8px rgba(255, 210, 31, 0.3);
+    box-shadow: 0 3px 8px rgba(255, 210, 31, 0.28);
   }
 
   .hero-content h2 {
     font-size: 18px;
     font-weight: 900;
     margin: 0 0 6px 0;
-    color: #FFFFFF;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    color: #FFD21F;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
   }
 
   .hero-content p {
     font-size: 13px;
-    color: #E2E8F0;
+    color: #FFF1C2;
     margin: 0;
     font-weight: 500;
+    line-height: 1.45;
   }
 
   .hero-decor {
@@ -922,7 +927,7 @@
   }
 
   .floating-icon {
-    font-size: 26px;
+    font-size: 24px;
     background: rgba(255, 255, 255, 0.1);
     width: 44px;
     height: 44px;
@@ -930,18 +935,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 210, 31, 0.32);
     animation: floatStrong 2.2s ease-in-out infinite alternate;
   }
 
   .floating-icon:nth-child(2) {
     animation-delay: 0.4s;
-    background: rgba(255, 210, 31, 0.15);
-    border-color: rgba(255, 210, 31, 0.3);
+    background: rgba(255, 210, 31, 0.16);
   }
 
   .floating-icon:nth-child(3) {
     animation-delay: 0.8s;
+  }
+
+  @keyframes floatStrong {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-10px) rotate(5deg); }
   }
 
   @keyframes floatStrong {
