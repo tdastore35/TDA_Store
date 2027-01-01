@@ -31,8 +31,7 @@
 
   --banner-black:#080808;
 }
-
-  .city-warning-banner {
+.city-warning-banner {
   background: #C62828;
   color: #FFFFFF;
   border: 3px solid #FFD21F;
@@ -60,6 +59,7 @@
   color: #111111 !important;
   box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.35) !important;
 }
+
   
   /* Contenedor y diseño del selector desplegable */
 .custom-select {
@@ -1250,67 +1250,7 @@ New Avengers</option>"
 <span>Habla con un asesor</span>
 
 </a>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const cityInputEl = document.getElementById('cityInput');
-
-      function showCityRequiredAlert() {
-        const cityEl = document.getElementById('cityInput');
-        const msgTitle = '⚠️ ¡FALTA TU CIUDAD!';
-        const msgBody = 'Confirma tu ciudad de entrega';
-
-        if (cityEl) {
-          cityEl.classList.add('city-input-error');
-          cityEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          cityEl.focus();
-
-          let banner = document.getElementById('cityWarningBanner');
-          if (!banner) {
-            banner = document.createElement('div');
-            banner.id = 'cityWarningBanner';
-            banner.className = 'city-warning-banner';
-            cityEl.insertAdjacentElement('beforebegin', banner);
-          }
-          banner.innerHTML = `<span class="city-warning-banner__title">${msgTitle}</span>${msgBody}`;
-        }
-
-        if (typeof showToast === 'function') {
-          showToast('Confirma tu ciudad de entrega');
-        }
-      }
-
-      function clearCityRequiredAlert() {
-        const cityEl = document.getElementById('cityInput');
-        if (cityEl) cityEl.classList.remove('city-input-error');
-        document.getElementById('cityWarningBanner')?.remove();
-      }
-
-      cityInputEl?.addEventListener('input', () => {
-        if (typeof renderDrawer === 'function') renderDrawer();
-        if (cityInputEl.value.trim().length >= 3) clearCityRequiredAlert();
-      });
-
-      document.getElementById('goCheckoutBtn')?.addEventListener('click', (e) => {
-        const cityVal = document.getElementById('cityInput')?.value.trim() || '';
-        if (cityVal.length < 3) {
-          e.stopImmediatePropagation();
-          showCityRequiredAlert();
-          return;
-        }
-        clearCityRequiredAlert();
-        document.getElementById('modalOverlay')?.classList.add('is-open');
-      }, true);
-
-      document.getElementById('sendOrderBtn')?.addEventListener('click', (e) => {
-        const cityVal = document.getElementById('cityInput')?.value.trim() || '';
-        if (cityVal.length < 3) {
-          e.stopImmediatePropagation();
-          document.getElementById('modalOverlay')?.classList.remove('is-open');
-          showCityRequiredAlert();
-        }
-      }, true);
-    });
-  
+<script>
   // =========================================================================
   // CONFIGURACIÓN — esto es lo único que Jeff necesita tocar en el código.
   // =========================================================================
@@ -2781,5 +2721,78 @@ if(galleryMain && images.length > 1){
     };
   }
 
+(() => {
+  const MIN_CITY_LENGTH = 3;
+
+  function getCityInput() {
+    return document.getElementById('cityInput');
+  }
+
+  function showCityRequiredAlert() {
+    const cityEl = getCityInput();
+    const msgTitle = '⚠️ ¡FALTA TU CIUDAD!';
+    const msgBody = 'Confirma tu ciudad de entrega';
+
+    if (cityEl) {
+      cityEl.classList.add('city-input-error');
+      cityEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      cityEl.focus({ preventScroll: true });
+
+      let banner = document.getElementById('cityWarningBanner');
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'cityWarningBanner';
+        banner.className = 'city-warning-banner';
+        cityEl.insertAdjacentElement('beforebegin', banner);
+      }
+      banner.innerHTML = `<span class="city-warning-banner__title">${msgTitle}</span>${msgBody}`;
+    }
+
+    if (typeof showToast === 'function') {
+      showToast(msgBody);
+    }
+  }
+
+  function clearCityRequiredAlert() {
+    const cityEl = getCityInput();
+    cityEl?.classList.remove('city-input-error');
+    document.getElementById('cityWarningBanner')?.remove();
+  }
+
+  function isCityValid() {
+    const val = getCityInput()?.value.trim() || '';
+    return val.length >= MIN_CITY_LENGTH;
+  }
+
+  // Delegación: funciona incluso si el drawer se re-renderiza
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'cityInput') {
+      if (isCityValid()) clearCityRequiredAlert();
+    }
+  });
+
+  // Bloquea abrir el modal si falta ciudad (fase de captura = true)
+  document.getElementById('goCheckoutBtn')?.addEventListener('click', (e) => {
+    if (!isCityValid()) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showCityRequiredAlert();
+      return;
+    }
+    clearCityRequiredAlert();
+  }, true);
+
+  // Doble seguro al enviar el pedido
+  document.getElementById('sendOrderBtn')?.addEventListener('click', (e) => {
+    if (!isCityValid()) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.getElementById('modalOverlay')?.classList.remove('is-open');
+      showCityRequiredAlert();
+    }
+  }, true);
+})();
+  
+</script>
 </body>
 </html>
