@@ -830,26 +830,88 @@
     display: none;
   }
 
-  /* Celular: solo el título un poco más marcado */
+  /* Celular: tamaños cómodos sin saturar */
   @media (max-width: 768px) {
     .hero h1 {
       font-size: 26px !important;
       font-weight: 900;
     }
+
+    .discount-banner {
+      background: linear-gradient(135deg, #007A2F 0%, #004D20 100%) !important;
+      border: 2.5px solid #FFD21F !important;
+      border-radius: 16px !important;
+      padding: 12px 14px !important;
+      margin-top: 12px !important;
+      box-shadow: 0 6px 16px rgba(0, 77, 32, 0.22) !important;
+    }
+
+    .discount-banner__title {
+      background: transparent !important;
+      color: #FFD21F !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
   }
 
-  /* PC: misma proporción y tamaños limpios de la captura */
+  /* PC: lado izquierdo más grande, llamativo y con recuadro de descuentos */
   @media (min-width: 769px) {
     .store-header-wrapper {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 30px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 32px;
       align-items: center;
-      max-width: 1150px;
-      margin: 20px auto;
-      padding: 0 15px;
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 18px;
     }
 
+    /* Título principal mucho más grande y con presencia */
+    .hero h1 {
+      font-size: 42px !important;
+      line-height: 1.08 !important;
+      font-weight: 900 !important;
+      color: #006B2D !important;
+      text-shadow: 0 2px 0 #FFD21F;
+      margin: 0 0 10px 0 !important;
+    }
+
+    /* Subtítulo más grande y legible */
+    .hero p {
+      font-size: 17px !important;
+      line-height: 1.48 !important;
+      font-weight: 600 !important;
+      color: #1F2937 !important;
+      max-width: 560px;
+      margin: 0 !important;
+    }
+
+    /* Recuadro llamativo para "Entre más compras, más ahorras" */
+    .discount-banner {
+      display: block !important;
+      background: linear-gradient(135deg, #007A2F 0%, #004D20 100%) !important;
+      border: 3px solid #FFD21F !important;
+      border-radius: 18px !important;
+      padding: 16px 22px !important;
+      margin-top: 18px !important;
+      box-shadow: 0 8px 20px rgba(0, 77, 32, 0.25) !important;
+    }
+
+    .discount-banner__title {
+      background: transparent !important;
+      color: #FFD21F !important;
+      font-size: 19px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.3px;
+      margin: 0 !important;
+      padding: 0 !important;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Banner derecho (se mantiene igual de limpio) */
     .pc-hero-card--season {
       display: flex;
       justify-content: space-between;
@@ -871,22 +933,6 @@
       color: #FFFFFF;
       box-shadow: 0 10px 25px rgba(0, 168, 59, 0.22);
       gap: 15px;
-    }
-
-    .hero h1 {
-      font-size: 32px !important;
-      line-height: 1.1;
-      font-weight: 900;
-    }
-
-    .hero p {
-      font-size: 15px !important;
-      line-height: 1.5;
-    }
-
-    .discount-banner__title {
-      font-size: 16px !important;
-      font-weight: 800;
     }
   }
 
@@ -951,11 +997,6 @@
   @keyframes floatStrong {
     0% { transform: translateY(0px) rotate(0deg); }
     100% { transform: translateY(-10px) rotate(5deg); }
-  }
-
-  @keyframes floatStrong {
-    0% { transform: translateY(0px) rotate(0deg); }
-    100% { transform: translateY(-12px) rotate(5deg); }
   }
 </style>
   
