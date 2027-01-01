@@ -31,6 +31,105 @@
 
   --banner-black:#080808;
 }
+
+  .city-warning-banner {
+  background: #C62828;
+  color: #FFFFFF;
+  border: 3px solid #FFD21F;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.city-warning-banner__title {
+  display: block;
+  font-size: 17px;
+  color: #FFD21F;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.city-input-error {
+  border: 3px solid #FFD21F !important;
+  background-color: #FFF5F5 !important;
+  color: #111111 !important;
+  box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.35) !important;
+}
+
+const cityInputEl = document.getElementById('cityInput');
+
+function showCityRequiredAlert() {
+  const cityEl = document.getElementById('cityInput');
+  const msgTitle = '⚠️ ¡FALTA TU CIUDAD!';
+  const msgBody = 'Confirma tu ciudad de entrega';
+
+  if (cityEl) {
+    cityEl.classList.add('city-input-error');
+    cityEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    cityEl.focus();
+
+    let banner = document.getElementById('cityWarningBanner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'cityWarningBanner';
+      banner.className = 'city-warning-banner';
+      cityEl.insertAdjacentElement('beforebegin', banner);
+    }
+    banner.innerHTML = `<span class="city-warning-banner__title">${msgTitle}</span>${msgBody}`;
+  }
+
+  if (typeof showToast === 'function') {
+    showToast('Confirma tu ciudad de entrega');
+  }
+}
+
+function clearCityRequiredAlert() {
+  const cityEl = document.getElementById('cityInput');
+  if (cityEl) cityEl.classList.remove('city-input-error');
+  const banner = document.getElementById('cityWarningBanner');
+  if (banner) banner.remove();
+}
+
+if (cityInputEl) {
+  cityInputEl.addEventListener('input', () => {
+    if (typeof renderDrawer === 'function') renderDrawer();
+    if (cityInputEl.value.trim().length >= 3) {
+      clearCityRequiredAlert();
+    }
+  });
+}
+
+// Al abrir el modal de confirmación
+document.getElementById('goCheckoutBtn')?.addEventListener('click', (e) => {
+  const cityVal = document.getElementById('cityInput')?.value.trim() || '';
+  if (cityVal.length < 3) {
+    e.stopImmediatePropagation();
+    showCityRequiredAlert();
+    return;
+  }
+  clearCityRequiredAlert();
+  document.getElementById('modalOverlay')?.classList.add('is-open');
+}, true);
+
+// Doble seguro al enviar
+document.getElementById('sendOrderBtn')?.addEventListener('click', (e) => {
+  const cityVal = document.getElementById('cityInput')?.value.trim() || '';
+  if (cityVal.length < 3) {
+    e.stopImmediatePropagation();
+    document.getElementById('modalOverlay')?.classList.remove('is-open');
+    showCityRequiredAlert();
+  }
+}, true);
+
+
+  
+
+  
   /* Contenedor y diseño del selector desplegable */
 .custom-select {
   width: 100%;
